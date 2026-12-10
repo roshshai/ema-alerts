@@ -57,7 +57,7 @@ def fetch(interval, period, symbols):
     for attempt in range(3):
         try:
             raw = yf.download(symbols, period=period, interval=interval, group_by="ticker",
-                              auto_adjust=False, progress=False, threads=True)
+                              auto_adjust=False, progress=False, threads=False)
             out = {}
             for s in symbols:
                 try:
@@ -142,7 +142,12 @@ def send(text):
             with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20) as r:
                 return r.status == 200
         except Exception as e:
-            print(f"telegram attempt {attempt + 1} failed: {e}", file=sys.stderr)
+            detail = ""
+            try:
+                detail = " - " + e.read().decode()[:200]          # Telegram's own explanation
+            except Exception:
+                pass
+            print(f"telegram attempt {attempt + 1} failed: {e}{detail}", file=sys.stderr)
             time.sleep(3)
     return False
 
@@ -156,7 +161,7 @@ def spot_gaps():
     gaps = {}
     try:
         fut = yf.download([f for f, _ in SPOT_API.values()], period="1d", interval="1m",
-                          group_by="ticker", auto_adjust=False, progress=False)
+                          group_by="ticker", auto_adjust=False, progress=False, threads=False)
     except Exception as e:
         print(f"futures quote failed: {e}", file=sys.stderr)
         return gaps
