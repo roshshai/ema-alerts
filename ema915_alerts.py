@@ -1,0 +1,357 @@
+"""
+EMA 9/15 crossover alerts -> Telegram.  Standalone repository with its own GitHub Actions workflow and Telegram bot.
+
+Rules (tested on ~2 years of 1H data for gold, silver, BTC and Nifty before building):
+  BUY  when EMA 9 crosses ABOVE EMA 15 on a closed candle.
+  SELL when EMA 9 crosses BELOW EMA 15 on a closed candle.
+  Entry : next candle's open (alert shows the signal candle's close as "Entry ~").
+  Stop  : lowest low of the last 5 candles, or 1 x ATR(14) below the close, whichever is further
+          (mirror for SELL).
+  Target: 3R, whole position. No partial exit.
+  One trade at a time per asset and timeframe; an opposite crossover while in a trade is ignored.
+  Sessions (IST, charts 1H and below): gold/silver 12:30-21:30 Mon-Fri, Nifty/Sensex 09:30-15:00
+  (open index trades close at 15:15), BTC any time.
+  Daily circuit breaker: no new signals for the rest of the IST day after -3R in total.
+
+Educational tool only. Not financial advice.
+"""
+import csv
+import json
+import os
+import sys
+import time
+from datetime import datetime, timezone
+
+import urllib.parse
+import urllib.request
+
+import numpy as np
+import pandas as pd
+import yfinance as yf
+
+
+# ───────────────────────────── Shared helpers (data, Telegram, spot gap) ─────────────────────────────
+ASSETS = {
+    # name:      Yahoo symbol, kind
+    "XAUUSD": ("GC=F", "metal"),     # COMEX gold futures (trades ~$10-40 above spot XAUUSD)
+    "XAGUSD": ("SI=F", "metal"),     # COMEX silver futures
+    "BTCUSD": ("BTC-USD", "crypto"),
+    "NIFTY":  ("^NSEI", "index"),
+    "SENSEX": ("^BSESN", "index"),   # moves almost identically to Nifty
+}
+
+
+TIMEFRAMES = {
+    #        Yahoo interval, history, bar seconds, mode, higher timeframe
+    "5m":  ("5m", "60d", 300, "Active", "60"),
+    "15m": ("15m", "60d", 900, "Intraday", "60"),
+    "1h":  ("60m", "730d", 3600, "Standard", "D"),
+}
+
+
+IST = 19800          # IST offset in seconds
+
+
+def fetch(interval, period, symbols):
+    """Download OHLCV for several symbols in one request. Returns {symbol: DataFrame}."""
+    for attempt in range(3):
+        try:
+            raw = yf.download(symbols, period=period, interval=interval, group_by="ticker",
+                              auto_adjust=False, progress=False, threads=True)
+            out = {}
+            for s in symbols:
+                try:
+                    df = raw[s].dropna(subset=["Open", "High", "Low", "Close"])
+                except KeyError:
+                    continue
+                if len(df):
+                    out[s] = df
+            if out:
+                for s in [s for s in symbols if s not in out]:   # retry anything the batch left out
+                    for retry in range(2):
+                        time.sleep(3)
+                        try:
+                            df = yf.download(s, period=period, interval=interval, auto_adjust=False,
+                                             progress=False, multi_level_index=False)
+                            df = df.dropna(subset=["Open", "High", "Low", "Close"])
+                            if len(df):
+                                out[s] = df
+                                break
+                        except Exception as e:
+                            print(f"retry {s} {interval} failed: {e}", file=sys.stderr)
+                return out
+        except Exception as e:  # network hiccup / rate limit
+            print(f"download {interval} attempt {attempt + 1} failed: {e}", file=sys.stderr)
+        time.sleep(5 * (attempt + 1))
+    return {}
+
+
+def to_arrays(df, bar_sec, now_ts):
+    t = (df.index.tz_convert("UTC") if df.index.tz is not None else df.index.tz_localize("UTC"))
+    t = np.array([int(x.timestamp()) for x in t])
+    keep = t + bar_sec <= now_ts            # closed bars only
+    vol = df["Volume"].fillna(0).to_numpy(float) if "Volume" in df else np.zeros(len(df))
+    o = df["Open"].to_numpy(float)[keep]
+    h = df["High"].to_numpy(float)[keep]
+    l = df["Low"].to_numpy(float)[keep]
+    c = df["Close"].to_numpy(float)[keep]
+    # Bad-tick filter: cap wicks on candles whose range is > 8x the typical range of the last 50 candles
+    rng = h - l
+    typical = pd.Series(rng).rolling(50, min_periods=10).median().shift(1).bfill().to_numpy()
+    bad = rng > 8 * np.maximum(typical, 1e-12)
+    body_hi, body_lo = np.maximum(o, c), np.minimum(o, c)
+    h = np.where(bad, np.minimum(h, body_hi + 2 * typical), h)
+    l = np.where(bad, np.maximum(l, body_lo - 2 * typical), l)
+    return {"t": t[keep], "o": o, "h": h, "l": l, "c": c, "v": vol[keep]}
+
+
+def ema(x, n):
+    return pd.Series(x).ewm(span=n, adjust=False).mean().to_numpy()
+
+
+def rma(x, n):
+    return pd.Series(x).ewm(alpha=1.0 / n, adjust=False).mean().to_numpy()
+
+
+def in_session(kind, ts):
+    m = ((ts + IST) % 86400) // 60
+    wd = ((ts + IST) // 86400 + 4) % 7          # 0 = Sunday
+    if kind == "metal":
+        return 750 <= m < 1290 and 1 <= wd <= 5   # 12:30-21:30 IST, Mon-Fri
+    if kind == "index":
+        return 570 <= m < 900                     # 09:30-15:00 IST
+    return True
+
+
+def fmt(x):
+    return f"{x:,.2f}"
+
+
+def ist(ts):
+    return datetime.fromtimestamp(ts + IST, tz=timezone.utc).strftime("%d %b %H:%M IST")
+
+
+def send(text):
+    token, chat = os.environ.get("TELEGRAM_TOKEN"), os.environ.get("TELEGRAM_CHAT_ID")
+    if not token or not chat:
+        print("[dry run]\n" + text + "\n")
+        return True
+    data = urllib.parse.urlencode({"chat_id": chat, "text": text}).encode()
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/sendMessage", data, timeout=20) as r:
+                return r.status == 200
+        except Exception as e:
+            print(f"telegram attempt {attempt + 1} failed: {e}", file=sys.stderr)
+            time.sleep(3)
+    return False
+
+
+SPOT_API = {"XAUUSD": ("GC=F", "https://api.gold-api.com/price/XAU"),
+            "XAGUSD": ("SI=F", "https://api.gold-api.com/price/XAG")}
+
+
+def spot_gaps():
+    """Current futures-minus-spot gap for gold and silver, e.g. {"XAUUSD": 23.4}. Missing on failure."""
+    gaps = {}
+    try:
+        fut = yf.download([f for f, _ in SPOT_API.values()], period="1d", interval="1m",
+                          group_by="ticker", auto_adjust=False, progress=False)
+    except Exception as e:
+        print(f"futures quote failed: {e}", file=sys.stderr)
+        return gaps
+    for name, (fsym, url) in SPOT_API.items():
+        try:
+            f_last = float(fut[fsym]["Close"].dropna().iloc[-1])
+            req = urllib.request.Request(url, headers={"User-Agent": "tpc-alerts"})
+            with urllib.request.urlopen(req, timeout=10) as r:
+                spot = float(json.load(r)["price"])
+            gap = f_last - spot
+            if abs(gap) < 0.03 * spot:            # sanity check: ignore obviously bad quotes
+                gaps[name] = gap
+        except Exception as e:
+            print(f"spot gap {name} failed: {e}", file=sys.stderr)
+    return gaps
+
+
+def smooth_gaps(state, fresh):
+    """Keep the last 12 readings per metal and use their median (fetch-timing noise cancels out)."""
+    hist = state.setdefault("gap_hist", {})
+    out = {}
+    for name in SPOT_API:
+        h = hist.get(name, [])
+        if name in fresh:
+            h = (h + [round(fresh[name], 3)])[-12:]
+        hist[name] = h
+        if h:
+            out[name] = float(np.median(h))
+    return out
+
+
+def spot_block(name, levels, gaps):
+    if name not in gaps or not levels:
+        return ""
+    g = gaps[name]
+    lines = "\n".join(f"{k} {fmt(v - g)}" for k, v in levels.items())
+    return (f"\n\nSpot {name} equivalent (futures {g:+.2f} vs spot):\n{lines}")
+
+
+STATE_FILE = "ema_state.json"
+LOG_FILE = "ema_signals_log.csv"
+STOP_SWING = 5
+STOP_ATR = 1.0
+TARGET_R = 3.0
+CIRCUIT_BREAKER_R = 3.0
+DEFAULT_TIMEFRAMES = "1h"          # 5m and 15m lost money in the backtest; add them via EMA_TIMEFRAMES if you want
+
+
+def load_state():
+    try:
+        with open(STATE_FILE) as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {"keys": {}, "gap_hist": {}, "guard": {}}
+
+
+def save_state(s):
+    with open(STATE_FILE, "w") as f:
+        json.dump(s, f, indent=1, sort_keys=True)
+
+
+def log_row(ts, asset, tf, kind, text):
+    new = not os.path.exists(LOG_FILE)
+    with open(LOG_FILE, "a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["time_ist", "asset", "timeframe", "event", "details"])
+        w.writerow([ist(ts), asset, tf, kind, text.replace("\n", " | ")])
+
+
+def signals(d, kind, bar_sec):
+    """{bar index: (side, close, stop)} for every closed bar with a 9/15 crossover inside the session."""
+    t, h, l, c = d["t"], d["h"], d["l"], d["c"]
+    e9, e15 = ema(c, 9), ema(c, 15)
+    prev_c = np.concatenate([[c[0]], c[:-1]])
+    tr = np.maximum(h - l, np.maximum(abs(h - prev_c), abs(l - prev_c)))
+    atr = rma(tr, 14)
+    out = {}
+    for i in range(50, len(c)):
+        up = e9[i] > e15[i] and e9[i - 1] <= e15[i - 1]
+        dn = e9[i] < e15[i] and e9[i - 1] >= e15[i - 1]
+        if not (up or dn):
+            continue
+        if bar_sec <= 3600 and not in_session(kind, int(t[i])):
+            continue
+        lo, hi = max(0, i - STOP_SWING + 1), i + 1
+        if up:
+            out[i] = (1, float(c[i]), float(min(l[lo:hi].min(), c[i] - STOP_ATR * atr[i])))
+        else:
+            out[i] = (-1, float(c[i]), float(max(h[lo:hi].max(), c[i] + STOP_ATR * atr[i])))
+    return out
+
+
+def manage(name, kind, tf, d, ks, guard, today, now, gaps, outbox):
+    _, _, bar_sec, _, _ = TIMEFRAMES[tf]
+    t, o, h, l, c = d["t"], d["o"], d["h"], d["l"], d["c"]
+    if len(t) < 100:
+        return
+    tag = f"{name} ({tf} · EMA 9/15)"
+    max_age = 3 * bar_sec + 1800
+    if ks.get("last_bar") is None:           # first run for this key: start from now
+        ks["last_bar"], ks["trade"] = int(t[-1]), None
+        return
+    new_idx = [i for i in range(len(t)) if int(t[i]) > ks["last_bar"]]
+    if not new_idx:
+        return
+    sig = signals(d, kind, bar_sec)
+
+    def emit(ts, ev, text, levels):
+        if now - ts <= max_age:
+            outbox.append((ts, name, tf, ev, text + spot_block(name, levels, gaps)))
+
+    for i in new_idx:
+        close_ts = int(t[i]) + bar_sec
+        bar_day = (int(t[i]) + IST) // 86400
+        tr = ks.get("trade")
+        if tr and not tr["filled"]:
+            side, entry = tr["side"], float(o[i])
+            R = side * (entry - tr["sl"])
+            if R <= 0:
+                ks["trade"] = tr = None
+            else:
+                tr.update(filled=True, entry=entry, R=R, tp=entry + side * TARGET_R * R)
+        if tr and tr["filled"]:
+            side, entry, R = tr["side"], tr["entry"], tr["R"]
+            exit_px, why = None, ""
+            if (side > 0 and l[i] <= tr["sl"]) or (side < 0 and h[i] >= tr["sl"]):
+                exit_px = min(o[i], tr["sl"]) if side > 0 else max(o[i], tr["sl"])
+                why = "stop loss"
+            elif (side > 0 and h[i] >= tr["tp"]) or (side < 0 and l[i] <= tr["tp"]):
+                exit_px, why = tr["tp"], f"{TARGET_R:g}R target"
+            elif kind == "index" and bar_sec <= 3600 and ((close_ts + IST) % 86400) // 60 >= 915:
+                exit_px, why = float(c[i]), "15:15 square-off"
+            if exit_px is not None:
+                r = side * (exit_px - entry) / R
+                if bar_day == today:
+                    guard["r"] = guard.get("r", 0.0) + r
+                emit(close_ts, "EXIT", f"EXIT {tag} {'LONG' if side > 0 else 'SHORT'}\nClosed at {fmt(exit_px)} by {why}.\n"
+                     f"Trade result: {r:+.2f}R (before costs)", {"Closed at": exit_px})
+                ks["trade"] = tr = None
+        paused = guard.get("r", 0.0) <= -CIRCUIT_BREAKER_R and bar_day == today
+        if tr is None and i in sig and not paused:
+            side, C, sl = sig[i]
+            r_ = side * (C - sl)
+            tp = C + side * TARGET_R * r_
+            ks["trade"] = {"side": side, "sl": sl, "filled": False}
+            emit(close_ts, "SIGNAL", f"{'BUY' if side > 0 else 'SELL'} {tag}\nEntry ~{fmt(C)}\nSL {fmt(sl)}\n"
+                 f"Target {fmt(tp)} ({TARGET_R:g}R, whole position)\nSignal bar closed {ist(close_ts)}",
+                 {"Entry ~": C, "SL": sl, "Target": tp})
+        ks["last_bar"] = int(t[i])
+
+
+def main():
+    now = int(time.time())
+    today = (now + IST) // 86400
+    state = load_state()
+    first = not state["keys"]
+    guard = state.setdefault("guard", {})
+    if guard.get("day") != today:
+        guard.clear()
+        guard["day"] = today
+    wanted = [x.strip() for x in os.environ.get("EMA_TIMEFRAMES", DEFAULT_TIMEFRAMES).split(",")
+              if x.strip() in TIMEFRAMES]
+    gaps = smooth_gaps(state, spot_gaps())
+    outbox, errors = [], []
+    for tf in wanted:
+        interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
+        data = fetch(interval, period, [s for s, _ in ASSETS.values()])
+        for name, (sym, kind) in ASSETS.items():
+            key = f"{name}|{tf}"
+            if sym not in data:
+                errors.append(key)
+                continue
+            try:
+                manage(name, kind, tf, to_arrays(data[sym], bar_sec, now),
+                       state["keys"].setdefault(key, {}), guard, today, now, gaps, outbox)
+            except Exception as e:
+                print(f"{key} failed: {e}", file=sys.stderr)
+                errors.append(key)
+
+    for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
+        if send(text):
+            log_row(ts, name, tf, ev, text)
+
+    if guard.get("r", 0.0) <= -CIRCUIT_BREAKER_R and not guard.get("notified"):
+        if send(f"EMA 9/15 circuit breaker: today's result is {guard['r']:+.2f}R.\n"
+                     "No new EMA 9/15 signals until tomorrow (IST). Open trades are still tracked."):
+            guard["notified"] = True
+    if first:
+        send("EMA 9/15 alerts started.\nWatching: " + ", ".join(ASSETS) + " on " + ", ".join(wanted)
+                  + f"\nStop: 5-candle swing or 1 ATR. Target: {TARGET_R:g}R. Daily circuit breaker at -{CIRCUIT_BREAKER_R:g}R.")
+    save_state(state)
+    if errors:
+        print("Data unavailable for: " + ", ".join(errors), file=sys.stderr)
+
+
+if __name__ == "__main__":
+    main()
