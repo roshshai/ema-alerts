@@ -1,7 +1,11 @@
 {
  "gap_hist": {
-  "XAGUSD": [],
-  "XAUUSD": []
+  "XAGUSD": [
+   0.149
+  ],
+  "XAUUSD": [
+   23.805
+  ]
  },
  "guard": {
   "day": 20797
