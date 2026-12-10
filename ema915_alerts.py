@@ -152,8 +152,35 @@ def send(text):
     return False
 
 
-SPOT_API = {"XAUUSD": ("GC=F", "https://api.gold-api.com/price/XAU"),
-            "XAGUSD": ("SI=F", "https://api.gold-api.com/price/XAG")}
+SPOT_API = {"XAUUSD": ("GC=F", "XAU"), "XAGUSD": ("SI=F", "XAG")}
+UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36",
+      "Accept": "application/json"}
+
+
+def _get_json(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=10) as r:
+        return json.load(r)
+
+
+def spot_price(metal):
+    """Spot price for XAU or XAG, trying three free sources in turn. Returns None if all fail."""
+    sources = [
+        # Swissquote public quote feed: list of platforms, each with bid/ask
+        ("swissquote", f"https://forex-data-feed.swissquote.com/public-quotes/bboquotes/instrument/{metal}/USD",
+         lambda d: (d[0]["spreadProfilePrices"][0]["bid"] + d[0]["spreadProfilePrices"][0]["ask"]) / 2),
+        ("gold-api", f"https://api.gold-api.com/price/{metal}", lambda d: d["price"]),
+        ("goldprice.org", "https://data-asg.goldprice.org/dbXRates/USD",
+         lambda d: d["items"][0]["xauPrice" if metal == "XAU" else "xagPrice"]),
+    ]
+    for name, url, pick in sources:
+        try:
+            v = float(pick(_get_json(url)))
+            if v > 0:
+                return v
+        except Exception as e:
+            print(f"spot {metal} via {name} failed: {e}", file=sys.stderr)
+    return None
 
 
 def spot_gaps():
@@ -165,12 +192,12 @@ def spot_gaps():
     except Exception as e:
         print(f"futures quote failed: {e}", file=sys.stderr)
         return gaps
-    for name, (fsym, url) in SPOT_API.items():
+    for name, (fsym, metal) in SPOT_API.items():
         try:
             f_last = float(fut[fsym]["Close"].dropna().iloc[-1])
-            req = urllib.request.Request(url, headers={"User-Agent": "tpc-alerts"})
-            with urllib.request.urlopen(req, timeout=10) as r:
-                spot = float(json.load(r)["price"])
+            spot = spot_price(metal)
+            if spot is None:
+                continue                          # keep using the saved gap readings
             gap = f_last - spot
             if abs(gap) < 0.03 * spot:            # sanity check: ignore obviously bad quotes
                 gaps[name] = gap
