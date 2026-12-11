@@ -31,7 +31,7 @@ jobs:
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          EMA_TIMEFRAMES: ${{ vars.EMA_TIMEFRAMES || '1h' }}
+          EMA_TIMEFRAMES: ${{ vars.EMA_TIMEFRAMES || '15m,1h' }}
         run: python ema915_alerts.py
 
       - name: Save state and signal log
