@@ -6,3 +6,4 @@ time_ist,asset,timeframe,event,details
 11 Dec 16:15 IST,SENSEX,1h,EXIT,"EXIT SENSEX (1h · EMA 9/15) LONG | Closed at 84,623.69 by 15:15 square-off. | Trade result: +0.06R (before costs)"
 11 Dec 16:30 IST,XAUUSD,1h,SIGNAL,"BUY XAUUSD (1h · EMA 9/15) | Entry ~3,753.20 | SL 3,667.60 | Target 4,010.00 (3R, whole position) | Signal bar closed 11 Dec 16:30 IST |  | Spot XAUUSD equivalent (futures +20.40 vs spot): | Entry ~ 3,732.80 | SL 3,647.20 | Target 3,989.60"
 11 Dec 17:30 IST,XAGUSD,1h,SIGNAL,"BUY XAGUSD (1h · EMA 9/15) | Entry ~44.47 | SL 42.96 | Target 49.03 (3R, whole position) | Signal bar closed 11 Dec 17:30 IST |  | Spot XAGUSD equivalent (futures +0.03 vs spot): | Entry ~ 44.44 | SL 42.92 | Target 49.00"
+11 Dec 19:30 IST,XAGUSD,15m,SIGNAL,"SELL XAGUSD (15m · EMA 9/15) | Entry ~43.70 | SL 44.13 | Target 42.41 (3R, whole position) | Signal bar closed 11 Dec 19:30 IST |  | Spot XAGUSD equivalent (futures +0.14 vs spot): | Entry ~ 43.56 | SL 43.99 | Target 42.27"
