@@ -34,7 +34,7 @@
  },
  "keys": {
   "BTCUSD|1h": {
-   "last_bar": 1796958000,
+   "last_bar": 1796961600,
    "trade": null
   },
   "NIFTY|1h": {
@@ -46,11 +46,11 @@
    "trade": null
   },
   "XAGUSD|1h": {
-   "last_bar": 1796958000,
+   "last_bar": 1796961600,
    "trade": null
   },
   "XAUUSD|1h": {
-   "last_bar": 1796958000,
+   "last_bar": 1796961600,
    "trade": null
   }
  }
