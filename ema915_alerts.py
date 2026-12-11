@@ -234,7 +234,8 @@ STOP_SWING = 5
 STOP_ATR = 1.0
 TARGET_R = 3.0
 CIRCUIT_BREAKER_R = 3.0
-DEFAULT_TIMEFRAMES = "1h"          # 5m and 15m lost money in the backtest; add them via EMA_TIMEFRAMES if you want
+DEFAULT_TIMEFRAMES = "15m,1h"      # backtest: 1H +0.12R/trade, 15m about breakeven, 5m lost money
+HEARTBEAT_HOUR_IST = 9             # daily "still running" message after 09:00 IST
 
 
 def load_state():
@@ -372,6 +373,31 @@ def main():
     for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
         if send(text):
             log_row(ts, name, tf, ev, text)
+            state["sent_since_heartbeat"] = state.get("sent_since_heartbeat", 0) + 1
+
+    today_ist = datetime.fromtimestamp(now + IST, tz=timezone.utc)
+    if (not first and today_ist.hour >= HEARTBEAT_HOUR_IST
+            and state.get("last_heartbeat") != today_ist.strftime("%Y-%m-%d")):
+        open_lines = []
+        for key, ks in sorted(state["keys"].items()):
+            tr = ks.get("trade")
+            if not tr:
+                continue
+            name, tf = key.split("|")
+            word = "LONG" if tr["side"] > 0 else "SHORT"
+            if tr.get("filled"):
+                open_lines.append(f"{name} {tf}: {word} from {fmt(tr['entry'])}, SL {fmt(tr['sl'])}, target {fmt(tr['tp'])}")
+            else:
+                open_lines.append(f"{name} {tf}: {word} signal waiting to fill")
+        msg = (f"EMA 9/15 alerts running ({today_ist.strftime('%d %b')}).\n"
+               f"Timeframes: {', '.join(wanted)}\n"
+               f"Alerts since last check-in: {state.get('sent_since_heartbeat', 0)}\n"
+               + ("Open trades:\n" + "\n".join(open_lines) if open_lines else "No open trades.")
+               + "".join(f"\n{n} futures-spot gap {g:+.2f}" for n, g in gaps.items())
+               + (f"\nData problems: {', '.join(errors)}" if errors else ""))
+        if send(msg):
+            state["last_heartbeat"] = today_ist.strftime("%Y-%m-%d")
+            state["sent_since_heartbeat"] = 0
 
     if guard.get("r", 0.0) <= -CIRCUIT_BREAKER_R and not guard.get("notified"):
         if send(f"EMA 9/15 circuit breaker: today's result is {guard['r']:+.2f}R.\n"
