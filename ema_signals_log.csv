@@ -2,3 +2,4 @@ time_ist,asset,timeframe,event,details
 11 Dec 12:45 IST,NIFTY,15m,SIGNAL,"BUY NIFTY (15m · EMA 9/15) | Entry ~25,819.00 | SL 25,657.25 | Target 26,304.25 (3R, whole position) | Signal bar closed 11 Dec 12:45 IST"
 11 Dec 15:15 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) LONG | Closed at 25,909.75 by 15:15 square-off. | Trade result: +0.56R (before costs)"
 11 Dec 15:15 IST,SENSEX,1h,SIGNAL,"BUY SENSEX (1h · EMA 9/15) | Entry ~84,598.17 | SL 83,559.61 | Target 87,713.86 (3R, whole position) | Signal bar closed 11 Dec 15:15 IST"
+11 Dec 15:45 IST,BTCUSD,15m,SIGNAL,"BUY BTCUSD (15m · EMA 9/15) | Entry ~46,901.17 | SL 46,353.37 | Target 48,544.57 (3R, whole position) | Signal bar closed 11 Dec 15:45 IST"
