@@ -12,3 +12,4 @@ time_ist,asset,timeframe,event,details
 11 Dec 21:30 IST,XAGUSD,1h,EXIT,EXIT XAGUSD (1h · EMA 9/15) LONG | Closed at 42.90 by stop loss. | Trade result: -1.04R (before costs) |  | Spot XAGUSD equivalent (futures +0.10 vs spot): | Closed at 42.79
 11 Dec 22:30 IST,BTCUSD,15m,SIGNAL,"BUY BTCUSD (15m · EMA 9/15) | Entry ~46,712.66 | SL 46,320.68 | Target 47,888.60 (3R, whole position) | Signal bar closed 11 Dec 22:30 IST"
 12 Dec 06:30 IST,BTCUSD,1h,SIGNAL,"BUY BTCUSD (1h · EMA 9/15) | Entry ~47,157.55 | SL 46,387.71 | Target 49,467.07 (3R, whole position) | Signal bar closed 12 Dec 06:30 IST"
+12 Dec 19:15 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) LONG | Closed at 47,862.45 by 3R target. | Trade result: +3.00R (before costs)"
