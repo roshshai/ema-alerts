@@ -34,7 +34,7 @@
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797035400,
+   "last_bar": 1797036300,
    "trade": {
     "R": 385.44140625,
     "entry": 46706.12109375,
@@ -45,8 +45,12 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1797030000,
-   "trade": null
+   "last_bar": 1797033600,
+   "trade": {
+    "filled": false,
+    "side": 1,
+    "sl": 46387.7109375
+   }
   },
   "NIFTY|15m": {
    "last_bar": 1796982300,
@@ -103,5 +107,5 @@
   }
  },
  "last_heartbeat": "2026-12-11",
- "sent_since_heartbeat": 12
+ "sent_since_heartbeat": 13
 }
