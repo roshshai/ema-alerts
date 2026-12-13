@@ -23,3 +23,4 @@ time_ist,asset,timeframe,event,details
 14 Dec 00:00 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) SHORT | Closed at 48,042.31 by stop loss. | Trade result: -1.00R (before costs)"
 14 Dec 03:45 IST,BTCUSD,15m,SIGNAL,"SELL BTCUSD (15m · EMA 9/15) | Entry ~47,689.14 | SL 47,983.76 | Target 46,805.28 (3R, whole position) | Signal bar closed 14 Dec 03:45 IST"
 14 Dec 04:45 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) SHORT | Closed at 47,983.76 by stop loss. | Trade result: -1.00R (before costs)"
+14 Dec 05:00 IST,XAUUSD,15m,EXIT,"EXIT XAUUSD (15m · EMA 9/15) SHORT | Closed at 3,755.40 by stop loss. | Trade result: -1.00R (before costs) |  | Spot XAUUSD equivalent (futures +14.42 vs spot): | Closed at 3,740.98"
