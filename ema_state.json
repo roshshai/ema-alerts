@@ -35,19 +35,22 @@
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797309000,
+   "last_bar": 1797309900,
    "trade": null
   },
   "BTCUSD|1h": {
-   "last_bar": 1797303600,
+   "last_bar": 1797307200,
    "trade": null
   },
   "NIFTY|15m": {
-   "last_bar": 1797309000,
+   "last_bar": 1797309900,
    "trade": {
-    "filled": false,
+    "R": 207.849609375,
+    "entry": 25841.55078125,
+    "filled": true,
     "side": -1,
-    "sl": 26049.400390625
+    "sl": 26049.400390625,
+    "tp": 25218.001953125
    }
   },
   "NIFTY|1h": {
@@ -55,27 +58,31 @@
    "trade": null
   },
   "SENSEX|15m": {
-   "last_bar": 1797309000,
-   "trade": null
+   "last_bar": 1797309900,
+   "trade": {
+    "filled": false,
+    "side": -1,
+    "sl": 84982.1015625
+   }
   },
   "SENSEX|1h": {
    "last_bar": 1797306300,
    "trade": null
   },
   "XAGUSD|15m": {
-   "last_bar": 1797309000,
+   "last_bar": 1797309900,
    "trade": null
   },
   "XAGUSD|1h": {
-   "last_bar": 1797303600,
+   "last_bar": 1797307200,
    "trade": null
   },
   "XAUUSD|15m": {
-   "last_bar": 1797309000,
+   "last_bar": 1797309900,
    "trade": null
   },
   "XAUUSD|1h": {
-   "last_bar": 1797303600,
+   "last_bar": 1797307200,
    "trade": {
     "R": 83.699951171875,
     "entry": 3751.300048828125,
@@ -87,5 +94,5 @@
   }
  },
  "last_heartbeat": "2026-12-15",
- "sent_since_heartbeat": 1
+ "sent_since_heartbeat": 2
 }
