@@ -29,3 +29,6 @@ time_ist,asset,timeframe,event,details
 15 Dec 10:15 IST,NIFTY,15m,SIGNAL,"SELL NIFTY (15m · EMA 9/15) | Entry ~25,830.45 | SL 26,049.40 | Target 25,173.60 (3R, whole position) | Signal bar closed 15 Dec 10:15 IST"
 15 Dec 10:30 IST,SENSEX,15m,SIGNAL,"SELL SENSEX (15m · EMA 9/15) | Entry ~84,284.11 | SL 84,982.10 | Target 82,190.13 (3R, whole position) | Signal bar closed 15 Dec 10:30 IST"
 15 Dec 13:30 IST,XAGUSD,1h,SIGNAL,"BUY XAGUSD (1h · EMA 9/15) | Entry ~43.06 | SL 42.26 | Target 45.48 (3R, whole position) | Signal bar closed 15 Dec 13:30 IST |  | Spot XAGUSD equivalent (futures +0.04 vs spot): | Entry ~ 43.02 | SL 42.21 | Target 45.43"
+15 Dec 15:15 IST,BTCUSD,15m,SIGNAL,"BUY BTCUSD (15m · EMA 9/15) | Entry ~44,697.61 | SL 43,914.97 | Target 47,045.53 (3R, whole position) | Signal bar closed 15 Dec 15:15 IST"
+15 Dec 15:15 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) SHORT | Closed at 25,912.40 by 15:15 square-off. | Trade result: -0.34R (before costs)"
+15 Dec 15:15 IST,SENSEX,15m,EXIT,"EXIT SENSEX (15m · EMA 9/15) SHORT | Closed at 84,522.27 by 15:15 square-off. | Trade result: -0.35R (before costs)"
