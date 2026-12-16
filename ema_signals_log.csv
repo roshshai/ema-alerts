@@ -40,3 +40,4 @@ time_ist,asset,timeframe,event,details
 16 Dec 11:15 IST,NIFTY,1h,SIGNAL,"SELL NIFTY (1h · EMA 9/15) | Entry ~25,772.50 | SL 26,001.00 | Target 25,087.00 (3R, whole position) | Signal bar closed 16 Dec 11:15 IST"
 16 Dec 12:45 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) LONG | Closed at 43,914.97 by stop loss. | Trade result: -1.00R (before costs)"
 16 Dec 15:15 IST,NIFTY,1h,EXIT,"EXIT NIFTY (1h · EMA 9/15) SHORT | Closed at 25,657.65 by 15:15 square-off. | Trade result: +0.50R (before costs)"
+16 Dec 17:30 IST,XAUUSD,1h,EXIT,"EXIT XAUUSD (1h · EMA 9/15) LONG | Closed at 3,667.60 by stop loss. | Trade result: -1.00R (before costs) |  | Spot XAUUSD equivalent (futures +19.16 vs spot): | Closed at 3,648.45"
