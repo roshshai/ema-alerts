@@ -38,3 +38,4 @@ time_ist,asset,timeframe,event,details
 15 Dec 19:30 IST,XAUUSD,15m,EXIT,"EXIT XAUUSD (15m · EMA 9/15) LONG | Closed at 3,711.80 by stop loss. | Trade result: -1.19R (before costs) |  | Spot XAUUSD equivalent (futures +26.38 vs spot): | Closed at 3,685.42"
 16 Dec 08:30 IST,XAGUSD,1h,EXIT,EXIT XAGUSD (1h · EMA 9/15) LONG | Closed at 42.26 by stop loss. | Trade result: -1.00R (before costs) |  | Spot XAGUSD equivalent (futures +0.15 vs spot): | Closed at 42.10
 16 Dec 11:15 IST,NIFTY,1h,SIGNAL,"SELL NIFTY (1h · EMA 9/15) | Entry ~25,772.50 | SL 26,001.00 | Target 25,087.00 (3R, whole position) | Signal bar closed 16 Dec 11:15 IST"
+16 Dec 12:45 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) LONG | Closed at 43,914.97 by stop loss. | Trade result: -1.00R (before costs)"
