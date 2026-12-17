@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.118,
    0.087,
    0.142,
    0.018,
@@ -12,10 +11,10 @@
    0.153,
    0.212,
    0.168,
-   0.118
+   0.118,
+   0.156
   ],
   "XAUUSD": [
-   18.96,
    16.62,
    17.65,
    14.435,
@@ -26,7 +25,8 @@
    19.32,
    22.95,
    20.235,
-   19.37
+   19.37,
+   20.45
   ]
  },
  "guard": {
@@ -34,7 +34,7 @@
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797480900,
+   "last_bar": 1797481800,
    "trade": {
     "R": 1096.9609375,
     "entry": 43582.3203125,
@@ -56,23 +56,23 @@
    }
   },
   "NIFTY|15m": {
-   "last_bar": 1797480900,
+   "last_bar": 1797481800,
    "trade": null
   },
   "NIFTY|1h": {
-   "last_bar": 1797414300,
+   "last_bar": 1797479100,
    "trade": null
   },
   "SENSEX|15m": {
-   "last_bar": 1797480900,
+   "last_bar": 1797481800,
    "trade": null
   },
   "SENSEX|1h": {
-   "last_bar": 1797414300,
+   "last_bar": 1797479100,
    "trade": null
   },
   "XAGUSD|15m": {
-   "last_bar": 1797480900,
+   "last_bar": 1797481800,
    "trade": null
   },
   "XAGUSD|1h": {
@@ -80,7 +80,7 @@
    "trade": null
   },
   "XAUUSD|15m": {
-   "last_bar": 1797480900,
+   "last_bar": 1797481800,
    "trade": null
   },
   "XAUUSD|1h": {
