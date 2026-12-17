@@ -51,3 +51,4 @@ time_ist,asset,timeframe,event,details
 17 Dec 15:15 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) LONG | Closed at 25,641.40 by 15:15 square-off. | Trade result: -0.03R (before costs)"
 17 Dec 15:15 IST,SENSEX,15m,EXIT,"EXIT SENSEX (15m · EMA 9/15) LONG | Closed at 83,471.03 by 15:15 square-off. | Trade result: -0.25R (before costs)"
 17 Dec 18:45 IST,XAUUSD,15m,EXIT,"EXIT XAUUSD (15m · EMA 9/15) SHORT | Closed at 3,708.10 by stop loss. | Trade result: -1.11R (before costs) |  | Spot XAUUSD equivalent (futures +17.57 vs spot): | Closed at 3,690.53"
+17 Dec 19:45 IST,XAUUSD,15m,SIGNAL,"SELL XAUUSD (15m · EMA 9/15) | Entry ~3,689.60 | SL 3,718.20 | Target 3,603.80 (3R, whole position) | Signal bar closed 17 Dec 19:45 IST |  | Spot XAUUSD equivalent (futures +23.28 vs spot): | Entry ~ 3,666.32 | SL 3,694.92 | Target 3,580.52"
