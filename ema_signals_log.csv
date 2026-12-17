@@ -48,3 +48,5 @@ time_ist,asset,timeframe,event,details
 17 Dec 12:45 IST,SENSEX,15m,SIGNAL,"BUY SENSEX (15m · EMA 9/15) | Entry ~83,525.60 | SL 83,254.21 | Target 84,339.77 (3R, whole position) | Signal bar closed 17 Dec 12:45 IST"
 17 Dec 13:00 IST,NIFTY,15m,SIGNAL,"BUY NIFTY (15m · EMA 9/15) | Entry ~25,643.90 | SL 25,567.05 | Target 25,874.45 (3R, whole position) | Signal bar closed 17 Dec 13:00 IST"
 17 Dec 14:00 IST,XAUUSD,15m,SIGNAL,"SELL XAUUSD (15m · EMA 9/15) | Entry ~3,692.80 | SL 3,706.40 | Target 3,652.00 (3R, whole position) | Signal bar closed 17 Dec 14:00 IST |  | Spot XAUUSD equivalent (futures +20.61 vs spot): | Entry ~ 3,672.19 | SL 3,685.79 | Target 3,631.39"
+17 Dec 15:15 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) LONG | Closed at 25,641.40 by 15:15 square-off. | Trade result: -0.03R (before costs)"
+17 Dec 15:15 IST,SENSEX,15m,EXIT,"EXIT SENSEX (15m · EMA 9/15) LONG | Closed at 83,471.03 by 15:15 square-off. | Trade result: -0.25R (before costs)"
