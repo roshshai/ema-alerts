@@ -57,3 +57,4 @@ time_ist,asset,timeframe,event,details
 17 Dec 23:15 IST,XAUUSD,15m,EXIT,"EXIT XAUUSD (15m · EMA 9/15) SHORT | Closed at 3,718.20 by stop loss. | Trade result: -1.00R (before costs) |  | Spot XAUUSD equivalent (futures +14.19 vs spot): | Closed at 3,704.01"
 18 Dec 09:45 IST,NIFTY,15m,SIGNAL,"SELL NIFTY (15m · EMA 9/15) | Entry ~25,561.05 | SL 25,713.80 | Target 25,102.80 (3R, whole position) | Signal bar closed 18 Dec 09:45 IST"
 18 Dec 11:00 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) SHORT | Closed at 25,713.80 by stop loss. | Trade result: -1.00R (before costs)"
+18 Dec 14:15 IST,NIFTY,1h,SIGNAL,"BUY NIFTY (1h · EMA 9/15) | Entry ~25,762.50 | SL 25,543.40 | Target 26,419.80 (3R, whole position) | Signal bar closed 18 Dec 14:15 IST"
