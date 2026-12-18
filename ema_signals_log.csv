@@ -58,3 +58,4 @@ time_ist,asset,timeframe,event,details
 18 Dec 09:45 IST,NIFTY,15m,SIGNAL,"SELL NIFTY (15m · EMA 9/15) | Entry ~25,561.05 | SL 25,713.80 | Target 25,102.80 (3R, whole position) | Signal bar closed 18 Dec 09:45 IST"
 18 Dec 11:00 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) SHORT | Closed at 25,713.80 by stop loss. | Trade result: -1.00R (before costs)"
 18 Dec 14:15 IST,NIFTY,1h,SIGNAL,"BUY NIFTY (1h · EMA 9/15) | Entry ~25,762.50 | SL 25,543.40 | Target 26,419.80 (3R, whole position) | Signal bar closed 18 Dec 14:15 IST"
+18 Dec 15:15 IST,NIFTY,1h,EXIT,"EXIT NIFTY (1h · EMA 9/15) LONG | Closed at 25,798.35 by 15:15 square-off. | Trade result: +0.16R (before costs)"
