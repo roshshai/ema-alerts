@@ -55,3 +55,4 @@ time_ist,asset,timeframe,event,details
 17 Dec 20:45 IST,XAGUSD,15m,SIGNAL,"SELL XAGUSD (15m · EMA 9/15) | Entry ~43.38 | SL 43.68 | Target 42.50 (3R, whole position) | Signal bar closed 17 Dec 20:45 IST |  | Spot XAGUSD equivalent (futures +0.18 vs spot): | Entry ~ 43.21 | SL 43.50 | Target 42.32"
 17 Dec 21:15 IST,XAGUSD,15m,EXIT,EXIT XAGUSD (15m · EMA 9/15) SHORT | Closed at 43.24 by 3R target. | Trade result: +3.00R (before costs) |  | Spot XAGUSD equivalent (futures +0.21 vs spot): | Closed at 43.03
 17 Dec 23:15 IST,XAUUSD,15m,EXIT,"EXIT XAUUSD (15m · EMA 9/15) SHORT | Closed at 3,718.20 by stop loss. | Trade result: -1.00R (before costs) |  | Spot XAUUSD equivalent (futures +14.19 vs spot): | Closed at 3,704.01"
+18 Dec 09:45 IST,NIFTY,15m,SIGNAL,"SELL NIFTY (15m · EMA 9/15) | Entry ~25,561.05 | SL 25,713.80 | Target 25,102.80 (3R, whole position) | Signal bar closed 18 Dec 09:45 IST"
