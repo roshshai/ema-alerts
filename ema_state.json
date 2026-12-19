@@ -35,11 +35,11 @@
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797647400,
+   "last_bar": 1797648300,
    "trade": null
   },
   "BTCUSD|1h": {
-   "last_bar": 1797642000,
+   "last_bar": 1797645600,
    "trade": {
     "R": 1689.34765625,
     "entry": 44985.55859375,
