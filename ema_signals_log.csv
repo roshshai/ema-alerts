@@ -61,3 +61,5 @@ time_ist,asset,timeframe,event,details
 18 Dec 15:15 IST,NIFTY,1h,EXIT,"EXIT NIFTY (1h · EMA 9/15) LONG | Closed at 25,798.35 by 15:15 square-off. | Trade result: +0.16R (before costs)"
 19 Dec 07:15 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) LONG | Closed at 46,873.20 by 3R target. | Trade result: +3.00R (before costs)"
 19 Dec 16:00 IST,BTCUSD,15m,SIGNAL,"SELL BTCUSD (15m · EMA 9/15) | Entry ~46,885.02 | SL 47,046.91 | Target 46,399.36 (3R, whole position) | Signal bar closed 19 Dec 16:00 IST"
+19 Dec 16:30 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) SHORT | Closed at 47,046.91 by stop loss. | Trade result: -1.00R (before costs)"
+19 Dec 16:30 IST,BTCUSD,15m,SIGNAL,"BUY BTCUSD (15m · EMA 9/15) | Entry ~47,134.18 | SL 46,835.73 | Target 48,029.53 (3R, whole position) | Signal bar closed 19 Dec 16:30 IST"
