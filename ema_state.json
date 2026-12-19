@@ -1,7 +1,7 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.181,
+   0.215,
    0.215,
    0.215,
    0.215,
@@ -35,7 +35,7 @@
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797660900,
+   "last_bar": 1797661800,
    "trade": null
   },
   "BTCUSD|1h": {
