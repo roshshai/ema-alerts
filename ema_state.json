@@ -31,19 +31,12 @@
  },
  "guard": {
   "day": 20806,
-  "r": 2.0
+  "r": 1.0
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797702300,
-   "trade": {
-    "R": 298.640625,
-    "entry": 47134.37109375,
-    "filled": true,
-    "side": 1,
-    "sl": 46835.73046875,
-    "tp": 48030.29296875
-   }
+   "last_bar": 1797703200,
+   "trade": null
   },
   "BTCUSD|1h": {
    "last_bar": 1797699600,
@@ -90,5 +83,5 @@
   }
  },
  "last_heartbeat": "2026-12-19",
- "sent_since_heartbeat": 3
+ "sent_since_heartbeat": 4
 }
