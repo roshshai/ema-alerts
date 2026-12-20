@@ -34,7 +34,7 @@
  },
  "keys": {
   "BTCUSD|15m": {
-   "last_bar": 1797806700,
+   "last_bar": 1797807600,
    "trade": {
     "R": 1053.25,
     "entry": 46255.87109375,
@@ -72,7 +72,7 @@
    "trade": null
   },
   "XAGUSD|15m": {
-   "last_bar": 1797630300,
+   "last_bar": 1797807600,
    "trade": null
   },
   "XAGUSD|1h": {
@@ -80,7 +80,7 @@
    "trade": null
   },
   "XAUUSD|15m": {
-   "last_bar": 1797630300,
+   "last_bar": 1797807600,
    "trade": null
   },
   "XAUUSD|1h": {
