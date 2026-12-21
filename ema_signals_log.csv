@@ -69,3 +69,4 @@ time_ist,asset,timeframe,event,details
 20 Dec 06:00 IST,BTCUSD,15m,SIGNAL,"SELL BTCUSD (15m · EMA 9/15) | Entry ~46,876.90 | SL 47,281.04 | Target 45,664.48 (3R, whole position) | Signal bar closed 20 Dec 06:00 IST"
 20 Dec 18:45 IST,BTCUSD,15m,EXIT,"EXIT BTCUSD (15m · EMA 9/15) SHORT | Closed at 47,281.04 by stop loss. | Trade result: -1.00R (before costs)"
 20 Dec 20:15 IST,BTCUSD,15m,SIGNAL,"SELL BTCUSD (15m · EMA 9/15) | Entry ~46,257.00 | SL 47,309.12 | Target 43,100.64 (3R, whole position) | Signal bar closed 20 Dec 20:15 IST"
+21 Dec 09:45 IST,NIFTY,15m,SIGNAL,"SELL NIFTY (15m · EMA 9/15) | Entry ~25,611.25 | SL 25,819.05 | Target 24,987.85 (3R, whole position) | Signal bar closed 21 Dec 09:45 IST"
