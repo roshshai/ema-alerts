@@ -73,3 +73,4 @@ time_ist,asset,timeframe,event,details
 21 Dec 14:30 IST,XAGUSD,1h,SIGNAL,"SELL XAGUSD (1h · EMA 9/15) | Entry ~42.78 | SL 43.59 | Target 40.35 (3R, whole position) | Signal bar closed 21 Dec 14:30 IST |  | Spot XAGUSD equivalent (futures +0.18 vs spot): | Entry ~ 42.60 | SL 43.41 | Target 40.17"
 21 Dec 15:15 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) SHORT | Closed at 25,544.10 by 15:15 square-off. | Trade result: +0.34R (before costs)"
 22 Dec 15:00 IST,SENSEX,15m,SIGNAL,"BUY SENSEX (15m · EMA 9/15) | Entry ~82,796.90 | SL 82,419.63 | Target 83,928.70 (3R, whole position) | Signal bar closed 22 Dec 15:00 IST"
+22 Dec 15:15 IST,SENSEX,15m,EXIT,"EXIT SENSEX (15m · EMA 9/15) LONG | Closed at 82,742.28 by 15:15 square-off. | Trade result: +0.00R (before costs)"
