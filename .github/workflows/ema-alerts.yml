@@ -42,4 +42,12 @@ jobs:
           for f in ema_state.json ema_signals_log.csv; do
             if [ -f "$f" ]; then git add "$f"; fi
           done
-          git diff --cached --quiet || (git commit -m "Update EMA alert state" && git push)
+          git diff --cached --quiet && exit 0
+          git commit -m "Update EMA alert state"
+          # Another commit (e.g. you editing a file) may have landed during this run: rebase and retry
+          for attempt in 1 2 3; do
+            git push && exit 0
+            git fetch origin main
+            git rebase -X theirs origin/main || { git rebase --abort; echo "Rebase failed; state will be rebuilt next run"; exit 0; }
+          done
+          echo "Push failed after 3 attempts; state will be rebuilt next run"
