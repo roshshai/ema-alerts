@@ -81,3 +81,4 @@ time_ist,asset,timeframe,event,details
 23 Dec 12:45 IST,BTCUSD,15m,SIGNAL,"BUY BTCUSD (15m · EMA 9/15) | Entry ~47,298.82 | SL 47,012.38 | Target 48,158.14 (3R, whole position) | Signal bar closed 23 Dec 12:45 IST"
 23 Dec 13:30 IST,XAGUSD,15m,SIGNAL,"BUY XAGUSD (15m · EMA 9/15) | Entry ~41.59 | SL 41.02 | Target 43.30 (3R, whole position) | Signal bar closed 23 Dec 13:30 IST |  | Spot XAGUSD equivalent (futures +0.04 vs spot): | Entry ~ 41.55 | SL 40.98 | Target 43.26"
 23 Dec 13:30 IST,SENSEX,15m,EXIT,"EXIT SENSEX (15m · EMA 9/15) SHORT | Closed at 82,868.43 by stop loss. | Trade result: -1.00R (before costs)"
+23 Dec 14:30 IST,NIFTY,15m,EXIT,"EXIT NIFTY (15m · EMA 9/15) SHORT | Closed at 25,471.95 by stop loss. | Trade result: -1.00R (before costs)"
