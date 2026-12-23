@@ -11,7 +11,6 @@ Rules (tested on ~2 years of 1H data for gold, silver, BTC and Nifty before buil
   One trade at a time per asset and timeframe; an opposite crossover while in a trade is ignored.
   Sessions (IST, charts 1H and below): gold/silver 12:30-21:30 Mon-Fri, Nifty/Sensex 09:30-15:00
   (open index trades close at 15:15), BTC any time.
-  Daily circuit breaker: no new signals for the rest of the IST day after -3R in total.
 
 Educational tool only. Not financial advice.
 """
@@ -233,7 +232,6 @@ LOG_FILE = "ema_signals_log.csv"
 STOP_SWING = 5
 STOP_ATR = 1.0
 TARGET_R = 3.0
-CIRCUIT_BREAKER_R = 3.0
 DEFAULT_TIMEFRAMES = "15m,1h"      # backtest: 1H +0.12R/trade, 15m about breakeven, 5m lost money
 HEARTBEAT_HOUR_IST = 9             # daily "still running" message after 09:00 IST
 
@@ -330,8 +328,7 @@ def manage(name, kind, tf, d, ks, guard, today, now, gaps, outbox):
                 emit(close_ts, "EXIT", f"EXIT {tag} {'LONG' if side > 0 else 'SHORT'}\nClosed at {fmt(exit_px)} by {why}.\n"
                      f"Trade result: {r:+.2f}R (before costs)", {"Closed at": exit_px})
                 ks["trade"] = tr = None
-        paused = guard.get("r", 0.0) <= -CIRCUIT_BREAKER_R and bar_day == today
-        if tr is None and i in sig and not paused:
+        if tr is None and i in sig:
             side, C, sl = sig[i]
             r_ = side * (C - sl)
             tp = C + side * TARGET_R * r_
@@ -399,13 +396,9 @@ def main():
             state["last_heartbeat"] = today_ist.strftime("%Y-%m-%d")
             state["sent_since_heartbeat"] = 0
 
-    if guard.get("r", 0.0) <= -CIRCUIT_BREAKER_R and not guard.get("notified"):
-        if send(f"EMA 9/15 circuit breaker: today's result is {guard['r']:+.2f}R.\n"
-                     "No new EMA 9/15 signals until tomorrow (IST). Open trades are still tracked."):
-            guard["notified"] = True
     if first:
         send("EMA 9/15 alerts started.\nWatching: " + ", ".join(ASSETS) + " on " + ", ".join(wanted)
-                  + f"\nStop: 5-candle swing or 1 ATR. Target: {TARGET_R:g}R. Daily circuit breaker at -{CIRCUIT_BREAKER_R:g}R.")
+                  + f"\nStop: 5-candle swing or 1 ATR. Target: {TARGET_R:g}R.")
     save_state(state)
     if errors:
         print("Data unavailable for: " + ", ".join(errors), file=sys.stderr)
