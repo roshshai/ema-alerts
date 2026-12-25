@@ -45,8 +45,12 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798221600,
-   "trade": null
+   "last_bar": 1798225200,
+   "trade": {
+    "filled": false,
+    "side": -1,
+    "sl": 49812.69475658465
+   }
   },
   "NIFTY|15m": {
    "last_bar": 1798019100,
@@ -103,5 +107,5 @@
   }
  },
  "last_heartbeat": "2026-12-25",
- "sent_since_heartbeat": 1
+ "sent_since_heartbeat": 2
 }

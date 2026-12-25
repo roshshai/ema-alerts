@@ -85,3 +85,4 @@ time_ist,asset,timeframe,event,details
 23 Dec 19:30 IST,XAUUSD,1h,SIGNAL,"SELL XAUUSD (1h · EMA 9/15) | Entry ~3,598.00 | SL 3,628.60 | Target 3,506.20 (3R, whole position) | Signal bar closed 23 Dec 19:30 IST |  | Spot XAUUSD equivalent (futures +16.68 vs spot): | Entry ~ 3,581.32 | SL 3,611.92 | Target 3,489.52"
 24 Dec 02:30 IST,XAUUSD,1h,EXIT,"EXIT XAUUSD (1h · EMA 9/15) SHORT | Closed at 3,628.60 by stop loss. | Trade result: -1.00R (before costs) |  | Spot XAUUSD equivalent (futures +13.29 vs spot): | Closed at 3,615.32"
 25 Dec 13:30 IST,BTCUSD,1h,EXIT,"EXIT BTCUSD (1h · EMA 9/15) LONG | Closed at 50,053.60 by 3R target. | Trade result: +3.00R (before costs)"
+26 Dec 01:30 IST,BTCUSD,1h,SIGNAL,"SELL BTCUSD (1h · EMA 9/15) | Entry ~49,424.65 | SL 49,812.69 | Target 48,260.51 (3R, whole position) | Signal bar closed 26 Dec 01:30 IST"
