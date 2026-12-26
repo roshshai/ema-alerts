@@ -31,7 +31,7 @@
  },
  "guard": {
   "day": 20813,
-  "r": -1.0
+  "r": -2.0
  },
  "keys": {
   "BTCUSD|15m": {
@@ -46,14 +46,11 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798250400,
+   "last_bar": 1798254000,
    "trade": {
-    "R": 526.3203125,
-    "entry": 49772.76171875,
-    "filled": true,
-    "side": 1,
-    "sl": 49246.44140625,
-    "tp": 51351.72265625
+    "filled": false,
+    "side": -1,
+    "sl": 50070.12890625
    }
   },
   "NIFTY|15m": {
@@ -111,5 +108,5 @@
   }
  },
  "last_heartbeat": "2026-12-26",
- "sent_since_heartbeat": 0
+ "sent_since_heartbeat": 2
 }
