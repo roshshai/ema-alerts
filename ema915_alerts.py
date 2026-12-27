@@ -344,9 +344,9 @@ FIVE_EMA_ASSETS = {"XAUUSD": ("GC=F", "metal", 2.0), "BTCUSD": ("BTC-USD", "cryp
                    "NIFTY": ("^NSEI", "index", 4.0)}
 
 def check_5ema(state, now, today, outbox):
-    """[5EMA] SELL: 5m candle fully above EMA5, later bar breaks its low.
-    [5EMA] BUY: 15m candle fully below EMA5, later bar breaks its high.
-    SL = setup candle other extreme, target 3R, max 4 alerts/day/asset."""
+    """[5EMA] one open trade per asset+timeframe. Entry alert once, then
+    [5EMA] TP HIT / SL HIT alert when target or stop is reached. No repeat
+    entry alerts while a trade is open."""
     for name, (sym, kind, min_risk) in FIVE_EMA_ASSETS.items():
         for tf, direc in (("5m", -1), ("15m", 1)):
             interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
@@ -362,32 +362,61 @@ def check_5ema(state, now, today, outbox):
             ks = state["keys"].setdefault(key, {})
             if ks.get("day") != today:
                 ks["day"], ks["count"] = today, 0
-            # find latest setup candle within last 20 closed bars, broken by latest bar
             i = len(t) - 1
+            # 1) open trade? check TP/SL on bars after entry bar
+            tr = ks.get("trade")
+            if tr:
+                for k in range(len(t)):
+                    if int(t[k]) <= tr["bar"]:
+                        continue
+                    hit = None
+                    if tr["side"] > 0:
+                        if l[k] <= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
+                        elif h[k] >= tr["tp"]: hit = ("TP HIT", tr["tp"], 3.0)
+                    else:
+                        if h[k] >= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
+                        elif l[k] <= tr["tp"]: hit = ("TP HIT", tr["tp"], 3.0)
+                    if hit:
+                        label, px, r = hit
+                        word = "BUY" if tr["side"] > 0 else "SELL"
+                        outbox.append((int(t[k]) + bar_sec, name, tf, "5EMA-EXIT",
+                            f"[5EMA] {label} {name} ({tf} \u00b7 5 EMA setup)\n"
+                            f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
+                            f"Result: {r:+.1f}R (before costs)"))
+                        ks["trade"] = None
+                        break
+                if ks.get("trade"):
+                    continue  # still open: no new entry alert
+            # 2) no open trade: look for fresh setup broken by latest bar
             if int(t[i]) <= ks.get("last_bar", 0):
                 continue
+            ks["last_bar"] = int(t[i])
             if not in_session(kind, int(t[i])):
-                ks["last_bar"] = int(t[i]); continue
+                continue
+            setup = None
             for j in range(i - 1, max(i - 21, 10), -1):
                 if direc == -1 and l[j] > e5[j] and l[i] < l[j] and h[i] <= h[j]:
-                    entry, sl = float(l[j]), float(h[j]); break
+                    setup = (j, float(l[j]), float(h[j])); break
                 if direc == 1 and h[j] < e5[j] and h[i] > h[j] and l[i] >= l[j]:
-                    entry, sl = float(h[j]), float(l[j]); break
-            else:
-                ks["last_bar"] = int(t[i]); continue
+                    setup = (j, float(h[j]), float(l[j])); break
+            if not setup:
+                continue
+            j, entry, sl = setup
+            if int(t[j]) == ks.get("last_setup"):
+                continue  # same setup candle already alerted
             risk = abs(entry - sl)
-            ks["last_bar"] = int(t[i])
             if risk < min_risk or ks.get("count", 0) >= 4:
                 continue
+            ks["last_setup"] = int(t[j])
             ks["count"] = ks.get("count", 0) + 1
             tp = entry + direc * 3 * risk
+            ks["trade"] = {"side": direc, "entry": entry, "sl": sl, "tp": tp, "bar": int(t[i])}
             word = "BUY" if direc > 0 else "SELL"
-            text = (f"[5EMA] {word} {name} ({tf} · 5 EMA setup)\n"
-                    f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (3R)\n"
-                    f"Setup candle {'below' if direc > 0 else 'above'} 5 EMA, break confirmed.\n"
-                    f"Paper-trade candidate. Not financial advice.")
-            outbox.append((int(t[i]) + bar_sec, name, tf, "5EMA", text))
-
+            outbox.append((int(t[i]) + bar_sec, name, tf, "5EMA",
+                f"[5EMA] {word} {name} ({tf} \u00b7 5 EMA setup)\n"
+                f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (3R)\n"
+                f"Setup candle {'below' if direc > 0 else 'above'} 5 EMA, break confirmed.\n"
+                f"Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."))
 
 def main():
     now = int(time.time())
