@@ -35,14 +35,14 @@
  },
  "keys": {
   "5EMA|BTCUSD|15m": {
-   "count": 0,
+   "count": 1,
    "day": 20814,
-   "last_bar": 1798379100
+   "last_bar": 1798380000
   },
   "5EMA|BTCUSD|5m": {
    "count": 0,
    "day": 20814,
-   "last_bar": 1798380300
+   "last_bar": 1798380600
   },
   "5EMA|NIFTY|15m": {
    "count": 0,
@@ -134,5 +134,5 @@
   }
  },
  "last_heartbeat": "2026-12-27",
- "sent_since_heartbeat": 1
+ "sent_since_heartbeat": 2
 }
