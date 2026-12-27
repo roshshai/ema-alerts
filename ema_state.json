@@ -37,12 +37,12 @@
   "5EMA|BTCUSD|15m": {
    "count": 4,
    "day": 20814,
-   "last_bar": 1798389900
+   "last_bar": 1798390800
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20814,
-   "last_bar": 1798391100,
+   "last_bar": 1798391400,
    "last_setup": 1798383000,
    "trade": null
   },
