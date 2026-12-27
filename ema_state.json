@@ -30,40 +30,53 @@
   ]
  },
  "guard": {
-  "day": 20814,
-  "r": -1.0
+  "day": 20815
  },
  "keys": {
   "5EMA|BTCUSD|15m": {
-   "count": 4,
-   "day": 20814,
-   "last_bar": 1798394400
+   "count": 1,
+   "day": 20815,
+   "last_bar": 1798395300,
+   "last_setup": 1798379100,
+   "trade": {
+    "bar": 1798395300,
+    "entry": 49606.78125,
+    "side": 1,
+    "sl": 49402.66015625,
+    "tp": 50219.14453125
+   }
   },
   "5EMA|BTCUSD|5m": {
-   "count": 4,
-   "day": 20814,
-   "last_bar": 1798395600,
-   "last_setup": 1798383000,
-   "trade": null
+   "count": 1,
+   "day": 20815,
+   "last_bar": 1798395900,
+   "last_setup": 1798395600,
+   "trade": {
+    "bar": 1798395900,
+    "entry": 50173.41015625,
+    "side": -1,
+    "sl": 50294.0,
+    "tp": 49811.640625
+   }
   },
   "5EMA|NIFTY|15m": {
    "count": 0,
-   "day": 20814,
+   "day": 20815,
    "last_bar": 1798105500
   },
   "5EMA|NIFTY|5m": {
    "count": 0,
-   "day": 20814,
+   "day": 20815,
    "last_bar": 1798106100
   },
   "5EMA|XAUUSD|15m": {
    "count": 0,
-   "day": 20814,
+   "day": 20815,
    "last_bar": 1798134300
   },
   "5EMA|XAUUSD|5m": {
    "count": 0,
-   "day": 20814,
+   "day": 20815,
    "last_bar": 1798134900
   },
   "BTCUSD|15m": {
@@ -136,5 +149,5 @@
   }
  },
  "last_heartbeat": "2026-12-27",
- "sent_since_heartbeat": 10
+ "sent_since_heartbeat": 12
 }
