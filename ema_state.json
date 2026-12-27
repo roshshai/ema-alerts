@@ -34,6 +34,36 @@
   "r": -1.0
  },
  "keys": {
+  "5EMA|BTCUSD|15m": {
+   "count": 0,
+   "day": 20814,
+   "last_bar": 1798378200
+  },
+  "5EMA|BTCUSD|5m": {
+   "count": 0,
+   "day": 20814,
+   "last_bar": 1798379100
+  },
+  "5EMA|NIFTY|15m": {
+   "count": 0,
+   "day": 20814,
+   "last_bar": 1798105500
+  },
+  "5EMA|NIFTY|5m": {
+   "count": 0,
+   "day": 20814,
+   "last_bar": 1798106100
+  },
+  "5EMA|XAUUSD|15m": {
+   "count": 0,
+   "day": 20814,
+   "last_bar": 1798134300
+  },
+  "5EMA|XAUUSD|5m": {
+   "count": 0,
+   "day": 20814,
+   "last_bar": 1798134900
+  },
   "BTCUSD|15m": {
    "last_bar": 1798020000,
    "trade": {
