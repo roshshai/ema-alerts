@@ -93,3 +93,4 @@ time_ist,asset,timeframe,event,details
 27 Dec 17:30 IST,BTCUSD,1h,EXIT,"EXIT BTCUSD (1h · EMA 9/15) SHORT | Closed at 50,070.13 by stop loss. | Trade result: -1.00R (before costs)"
 27 Dec 19:45 IST,BTCUSD,15m,5EMA,"[5EMA] BUY BTCUSD (15m · 5 EMA setup) | Entry ~49,606.78 | SL 49,402.66 | Target 50,219.14 (3R) | Setup candle below 5 EMA, break confirmed. | Paper-trade candidate. Not financial advice."
 27 Dec 20:00 IST,BTCUSD,15m,5EMA,"[5EMA] BUY BTCUSD (15m · 5 EMA setup) | Entry ~49,606.78 | SL 49,402.66 | Target 50,219.14 (3R) | Setup candle below 5 EMA, break confirmed. | Paper-trade candidate. Not financial advice."
+27 Dec 20:15 IST,BTCUSD,15m,5EMA,"[5EMA] BUY BTCUSD (15m · 5 EMA setup) | Entry ~49,606.78 | SL 49,402.66 | Target 50,219.14 (3R) | Setup candle below 5 EMA, break confirmed. | Paper-trade candidate. Not financial advice."
