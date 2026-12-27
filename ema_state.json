@@ -40,9 +40,9 @@
    "last_bar": 1798382700
   },
   "5EMA|BTCUSD|5m": {
-   "count": 2,
+   "count": 3,
    "day": 20814,
-   "last_bar": 1798383600
+   "last_bar": 1798383900
   },
   "5EMA|NIFTY|15m": {
    "count": 0,
@@ -134,5 +134,5 @@
   }
  },
  "last_heartbeat": "2026-12-27",
- "sent_since_heartbeat": 7
+ "sent_since_heartbeat": 8
 }
