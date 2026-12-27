@@ -339,6 +339,56 @@ def manage(name, kind, tf, d, ks, guard, today, now, gaps, outbox):
         ks["last_bar"] = int(t[i])
 
 
+# ───────────────────────────── 5 EMA setup (Power of Stocks) ─────────────────────────────
+FIVE_EMA_ASSETS = {"XAUUSD": ("GC=F", "metal", 2.0), "BTCUSD": ("BTC-USD", "crypto", 30.0),
+                   "NIFTY": ("^NSEI", "index", 4.0)}
+
+def check_5ema(state, now, today, outbox):
+    """[5EMA] SELL: 5m candle fully above EMA5, later bar breaks its low.
+    [5EMA] BUY: 15m candle fully below EMA5, later bar breaks its high.
+    SL = setup candle other extreme, target 3R, max 4 alerts/day/asset."""
+    for name, (sym, kind, min_risk) in FIVE_EMA_ASSETS.items():
+        for tf, direc in (("5m", -1), ("15m", 1)):
+            interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
+            data = fetch(interval, period, [sym])
+            if sym not in data:
+                continue
+            d = to_arrays(data[sym], bar_sec, now)
+            t, h, l, c = d["t"], d["h"], d["l"], d["c"]
+            if len(t) < 60:
+                continue
+            e5 = ema(c, 5)
+            key = f"5EMA|{name}|{tf}"
+            ks = state["keys"].setdefault(key, {})
+            if ks.get("day") != today:
+                ks["day"], ks["count"] = today, 0
+            # find latest setup candle within last 20 closed bars, broken by latest bar
+            i = len(t) - 1
+            if int(t[i]) <= ks.get("last_bar", 0):
+                continue
+            if not in_session(kind, int(t[i])):
+                ks["last_bar"] = int(t[i]); continue
+            for j in range(i - 1, max(i - 21, 10), -1):
+                if direc == -1 and l[j] > e5[j] and l[i] < l[j] and h[i] <= h[j]:
+                    entry, sl = float(l[j]), float(h[j]); break
+                if direc == 1 and h[j] < e5[j] and h[i] > h[j] and l[i] >= l[j]:
+                    entry, sl = float(h[j]), float(l[j]); break
+            else:
+                ks["last_bar"] = int(t[i]); continue
+            risk = abs(entry - sl)
+            ks["last_bar"] = int(t[i])
+            if risk < min_risk or ks.get("count", 0) >= 4:
+                continue
+            ks["count"] = ks.get("count", 0) + 1
+            tp = entry + direc * 3 * risk
+            word = "BUY" if direc > 0 else "SELL"
+            text = (f"[5EMA] {word} {name} ({tf} · 5 EMA setup)\n"
+                    f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (3R)\n"
+                    f"Setup candle {'below' if direc > 0 else 'above'} 5 EMA, break confirmed.\n"
+                    f"Paper-trade candidate. Not financial advice.")
+            outbox.append((int(t[i]) + bar_sec, name, tf, "5EMA", text))
+
+
 def main():
     now = int(time.time())
     today = (now + IST) // 86400
@@ -367,6 +417,10 @@ def main():
                 print(f"{key} failed: {e}", file=sys.stderr)
                 errors.append(key)
 
+    try:
+        check_5ema(state, now, today, outbox)
+    except Exception as e:
+        print(f"5EMA check failed: {e}", file=sys.stderr)
     for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
         if send(text):
             log_row(ts, name, tf, ev, text)
