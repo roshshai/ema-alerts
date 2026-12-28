@@ -142,3 +142,4 @@ time_ist,asset,timeframe,event,details
 29 Dec 01:25 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 48,472.89 closed at 48,516.85. | Result: -1.0R (before costs)"
 29 Dec 01:45 IST,BTCUSD,5m,5EMA,"[5EMA] SELL BTCUSD (5m · 5 EMA setup) | Entry ~48,645.53 | SL 48,702.11 | Target 48,475.80 (3R) | Setup candle above 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
 29 Dec 01:55 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 48,645.53 closed at 48,702.11. | Result: -1.0R (before costs)"
+29 Dec 02:05 IST,BTCUSD,5m,5EMA,"[5EMA] SELL BTCUSD (5m · 5 EMA setup) | Entry ~48,671.73 | SL 48,748.70 | Target 48,440.82 (3R) | Setup candle above 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
