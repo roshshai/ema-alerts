@@ -119,3 +119,4 @@ time_ist,asset,timeframe,event,details
 28 Dec 09:45 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (15m · 5 EMA setup) | BUY entry 48,526.73 closed at 48,438.49. | Result: -1.0R (before costs)"
 28 Dec 10:00 IST,NIFTY,15m,5EMA,"[5EMA] BUY NIFTY (15m · 5 EMA setup) | Entry ~25,230.25 | SL 25,169.55 | Target 25,412.35 (3R) | Setup candle below 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
 28 Dec 10:15 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] SL HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,230.25 closed at 25,169.55. | Result: -1.0R (before costs)"
+28 Dec 10:30 IST,NIFTY,15m,5EMA,"[5EMA] BUY NIFTY (15m · 5 EMA setup) | Entry ~25,208.15 | SL 25,163.55 | Target 25,341.95 (3R) | Setup candle below 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
