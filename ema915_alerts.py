@@ -343,7 +343,7 @@ def manage(name, kind, tf, d, ks, guard, today, now, gaps, outbox):
 FIVE_EMA_ASSETS = {"XAUUSD": ("GC=F", "metal", 2.0), "BTCUSD": ("BTC-USD", "crypto", 30.0),
                    "NIFTY": ("^NSEI", "index", 4.0)}
 
-def check_5ema(state, now, today, outbox):
+def check_5ema(state, now, today, outbox, gaps):
     """[5EMA] one open trade per asset+timeframe. Entry alert once, then
     [5EMA] TP HIT / SL HIT alert when target or stop is reached. No repeat
     entry alerts while a trade is open."""
@@ -382,7 +382,8 @@ def check_5ema(state, now, today, outbox):
                         outbox.append((int(t[k]) + bar_sec, name, tf, "5EMA-EXIT",
                             f"[5EMA] {label} {name} ({tf} \u00b7 5 EMA setup)\n"
                             f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
-                            f"Result: {r:+.1f}R (before costs)"))
+                            f"Result: {r:+.1f}R (before costs)"
+                            + spot_block(name, {"Entry": tr['entry'], "Exit": px}, gaps)))
                         ks["trade"] = None
                         break
                 if ks.get("trade"):
@@ -416,7 +417,8 @@ def check_5ema(state, now, today, outbox):
                 f"[5EMA] {word} {name} ({tf} \u00b7 5 EMA setup)\n"
                 f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (3R)\n"
                 f"Setup candle {'below' if direc > 0 else 'above'} 5 EMA, break confirmed.\n"
-                f"Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."))
+                f"Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
+                + spot_block(name, {"Entry ~": entry, "SL": sl, "Target": tp}, gaps)))
 
 def main():
     now = int(time.time())
@@ -447,7 +449,7 @@ def main():
                 errors.append(key)
 
     try:
-        check_5ema(state, now, today, outbox)
+        check_5ema(state, now, today, outbox, gaps)
     except Exception as e:
         print(f"5EMA check failed: {e}", file=sys.stderr)
     for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
