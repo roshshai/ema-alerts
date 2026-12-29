@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.13,
    0.182,
    0.247,
    0.078,
@@ -12,10 +11,10 @@
    0.202,
    0.176,
    0.277,
-   0.285
+   0.285,
+   0.149
   ],
   "XAUUSD": [
-   12.745,
    14.85,
    15.825,
    10.61,
@@ -26,7 +25,8 @@
    12.12,
    11.155,
    17.985,
-   19.275
+   19.275,
+   12.45
   ]
  },
  "guard": {
@@ -36,44 +36,50 @@
   "5EMA|BTCUSD|15m": {
    "count": 1,
    "day": 20816,
-   "last_bar": 1798528500,
+   "last_bar": 1798529400,
    "last_setup": 1798475400,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20816,
-   "last_bar": 1798529700,
+   "last_bar": 1798530000,
    "last_setup": 1798489500,
    "trade": null
   },
   "5EMA|NIFTY|15m": {
    "count": 0,
    "day": 20816,
-   "last_bar": 1798528500,
+   "last_bar": 1798529400,
    "last_setup": 1798440300,
    "trade": null
   },
   "5EMA|NIFTY|5m": {
    "count": 1,
    "day": 20816,
-   "last_bar": 1798529700,
+   "last_bar": 1798530000,
    "last_setup": 1798518000,
    "trade": null
   },
   "5EMA|XAUUSD|15m": {
    "count": 1,
    "day": 20816,
-   "last_bar": 1798528500,
+   "last_bar": 1798529400,
    "last_setup": 1798521300,
    "trade": null
   },
   "5EMA|XAUUSD|5m": {
-   "count": 2,
+   "count": 3,
    "day": 20816,
-   "last_bar": 1798529400,
-   "last_setup": 1798528500,
-   "trade": null
+   "last_bar": 1798529700,
+   "last_setup": 1798529100,
+   "trade": {
+    "bar": 1798529700,
+    "entry": 3632.199951171875,
+    "side": -1,
+    "sl": 3634.89990234375,
+    "tp": 3624.10009765625
+   }
   },
   "BTCUSD|15m": {
    "last_bar": 1798020000,
@@ -102,7 +108,7 @@
    "trade": null
   },
   "NIFTY|1h": {
-   "last_bar": 1798523100,
+   "last_bar": 1798526700,
    "trade": null
   },
   "SENSEX|15m": {
@@ -110,7 +116,7 @@
    "trade": null
   },
   "SENSEX|1h": {
-   "last_bar": 1798523100,
+   "last_bar": 1798526700,
    "trade": null
   },
   "XAGUSD|15m": {
@@ -152,5 +158,5 @@
   }
  },
  "last_heartbeat": "2026-12-29",
- "sent_since_heartbeat": 7
+ "sent_since_heartbeat": 8
 }
