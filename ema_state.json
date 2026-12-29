@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.369,
    0.23,
    0.155,
    0.108,
@@ -12,10 +11,10 @@
    -0.035,
    0.111,
    0.295,
-   0.275
+   0.275,
+   0.236
   ],
   "XAUUSD": [
-   17.04,
    14.495,
    11.365,
    9.065,
@@ -26,7 +25,8 @@
    8.465,
    12.255,
    18.22,
-   14.825
+   14.825,
+   15.14
   ]
  },
  "guard": {
@@ -49,22 +49,16 @@
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20816,
-   "last_bar": 1798534200,
+   "last_bar": 1798534500,
    "last_setup": 1798489500,
    "trade": null
   },
   "5EMA|NIFTY|15m": {
    "count": 1,
    "day": 20816,
-   "last_bar": 1798532100,
+   "last_bar": 1798533900,
    "last_setup": 1798529400,
-   "trade": {
-    "bar": 1798532100,
-    "entry": 25210.94921875,
-    "side": 1,
-    "sl": 25172.650390625,
-    "tp": 25325.845703125
-   }
+   "trade": null
   },
   "5EMA|NIFTY|5m": {
    "count": 2,
@@ -82,26 +76,26 @@
   "5EMA|XAUUSD|15m": {
    "count": 1,
    "day": 20816,
-   "last_bar": 1798533000,
+   "last_bar": 1798533900,
    "last_setup": 1798521300,
    "trade": null
   },
   "5EMA|XAUUSD|5m": {
    "count": 4,
    "day": 20816,
-   "last_bar": 1798533900,
+   "last_bar": 1798534200,
    "last_setup": 1798532400,
    "trade": null
   },
   "921|NIFTY|5m|1R": {
    "count": 0,
    "day": 20816,
-   "last_bar": 1798534200
+   "last_bar": 1798534500
   },
   "921|NIFTY|5m|3R": {
    "count": 0,
    "day": 20816,
-   "last_bar": 1798534200
+   "last_bar": 1798534500
   },
   "BTCUSD|15m": {
    "last_bar": 1798020000,
@@ -115,7 +109,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798527600,
+   "last_bar": 1798531200,
    "trade": {
     "R": 1044.70703125,
     "entry": 49229.94140625,
@@ -153,7 +147,7 @@
    }
   },
   "XAGUSD|1h": {
-   "last_bar": 1798527600,
+   "last_bar": 1798531200,
    "trade": {
     "R": 0.7550010681152344,
     "entry": 42.834999084472656,
@@ -175,10 +169,10 @@
    }
   },
   "XAUUSD|1h": {
-   "last_bar": 1798527600,
+   "last_bar": 1798531200,
    "trade": null
   }
  },
  "last_heartbeat": "2026-12-29",
- "sent_since_heartbeat": 10
+ "sent_since_heartbeat": 11
 }
