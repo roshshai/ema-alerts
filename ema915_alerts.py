@@ -513,6 +513,76 @@ def check_921(state, now, today, outbox, gaps):
                 f"[9/21 SWING] SETUP {name} ({tf}): 9 EMA crossed below 21 EMA.\n"
                 f"Swing low {fmt(lvl)} — candle iske neeche close de to SELL. Abhi entry nahi."))
 
+# ───────────────────── Pullback 5R (Martin Luk style, gold + BTC 1H) ─────────────────────
+def check_pullback(state, now, today, outbox, gaps):
+    """[PULLBACK 5R] Trend 9>21>50 EMA, pullback to 21 EMA, reclaim 9 EMA entry.
+    SL beyond pullback extreme, target 5R. One entry, then TP/SL HIT.
+    Backtest 1yr 1H: gold 222 trades +66.9R PF 1.37; BTC 206 +59.7R PF 1.36.
+    Win rate ~22%, 17-loss streaks possible. Paper-trade only."""
+    for name, sym, kind in (("XAUUSD", "GC=F", "metal"), ("BTCUSD", "BTC-USD", "crypto")):
+        tf = "1h"
+        interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
+        data = fetch(interval, period, [sym])
+        if sym not in data:
+            continue
+        d = to_arrays(data[sym], bar_sec, now)
+        t, h, l, c = d["t"], d["h"], d["l"], d["c"]
+        if len(t) < 120:
+            continue
+        e9, e21, e50 = ema(c, 9), ema(c, 21), ema(c, 50)
+        ks = state["keys"].setdefault(f"PULLBACK|{name}|1h", {})
+        i = len(t) - 1
+        tr = ks.get("trade")
+        if tr:
+            for k in range(len(t)):
+                if int(t[k]) <= tr["bar"]:
+                    continue
+                hit = None
+                if tr["side"] > 0:
+                    if l[k] <= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
+                    elif h[k] >= tr["tp"]: hit = ("TP HIT", tr["tp"], 5.0)
+                else:
+                    if h[k] >= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
+                    elif l[k] <= tr["tp"]: hit = ("TP HIT", tr["tp"], 5.0)
+                if hit:
+                    label, px, r = hit
+                    word = "BUY" if tr["side"] > 0 else "SELL"
+                    outbox.append((int(t[k]) + bar_sec, name, tf, "PULLBACK-EXIT",
+                        f"[PULLBACK 5R] {label} {name} ({tf} \u00b7 pullback setup)\n"
+                        f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
+                        f"Result: {r:+.1f}R (before costs)"
+                        + spot_block(name, {"Entry": tr['entry'], "Exit": px}, gaps)))
+                    ks["trade"] = None
+                    break
+            if ks.get("trade"):
+                continue
+        if int(t[i]) <= ks.get("last_bar", 0):
+            continue
+        ks["last_bar"] = int(t[i])
+        side = 0
+        if e9[i] > e21[i] > e50[i] and e21[i] > e21[i-5] and l[i-1] <= e21[i-1] * 1.002 and c[i] > e9[i]:
+            side = 1
+        elif e9[i] < e21[i] < e50[i] and e21[i] < e21[i-5] and h[i-1] >= e21[i-1] * 0.998 and c[i] < e9[i]:
+            side = -1
+        if side == 0:
+            continue
+        entry = float(c[i])
+        sl = float(min(l[i-2:i+1])) if side > 0 else float(max(h[i-2:i+1]))
+        risk = abs(entry - sl)
+        if risk <= 0:
+            continue
+        tp = entry + side * 5 * risk
+        ks["trade"] = {"side": side, "entry": entry, "sl": sl, "tp": tp, "bar": int(t[i])}
+        word = "BUY" if side > 0 else "SELL"
+        outbox.append((int(t[i]) + bar_sec, name, tf, "PULLBACK",
+            f"[PULLBACK 5R] {word} {name} ({tf} \u00b7 pullback setup)\n"
+            f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (5R)\n"
+            f"Trend me 21 EMA pullback ke baad 9 EMA reclaim. Win rate ~22% hai, "
+            f"lagatar losses aayenge — chhota risk rakho.\n"
+            f"Next alert only on TP or SL hit. Paper-trade only. Not financial advice."
+            + spot_block(name, {"Entry ~": entry, "SL": sl, "Target": tp}, gaps)))
+
+
 def main():
     now = int(time.time())
     today = (now + IST) // 86400
@@ -549,6 +619,10 @@ def main():
         check_921(state, now, today, outbox, gaps)
     except Exception as e:
         print(f"9/21 swing check failed: {e}", file=sys.stderr)
+    try:
+        check_pullback(state, now, today, outbox, gaps)
+    except Exception as e:
+        print(f"pullback check failed: {e}", file=sys.stderr)
     for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
         if send(text):
             log_row(ts, name, tf, ev, text)
