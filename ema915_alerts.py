@@ -457,6 +457,7 @@ def main():
             log_row(ts, name, tf, ev, text)
             state["sent_since_heartbeat"] = state.get("sent_since_heartbeat", 0) + 1
 
+    save_state(state)
     today_ist = datetime.fromtimestamp(now + IST, tz=timezone.utc)
     if (not first and today_ist.hour >= HEARTBEAT_HOUR_IST
             and state.get("last_heartbeat") != today_ist.strftime("%Y-%m-%d")):
@@ -465,7 +466,8 @@ def main():
             tr = ks.get("trade")
             if not tr:
                 continue
-            name, tf = key.split("|")
+            parts = key.split("|")
+            name, tf = parts[-2], parts[-1]
             word = "LONG" if tr["side"] > 0 else "SHORT"
             if tr.get("filled"):
                 open_lines.append(f"{name} {tf}: {word} from {fmt(tr['entry'])}, SL {fmt(tr['sl'])}, target {fmt(tr['tp'])}")
