@@ -185,3 +185,4 @@ time_ist,asset,timeframe,event,details
 29 Dec 13:30 IST,XAUUSD,5m,5EMA-EXIT,"[5EMA] TP HIT XAUUSD (5m · 5 EMA setup) | SELL entry 3,632.20 closed at 3,624.10. | Result: +3.0R (before costs) |  | Spot XAUUSD equivalent (futures +14.30 vs spot): | Entry 3,617.90 | Exit 3,609.80"
 29 Dec 14:15 IST,XAUUSD,5m,5EMA-EXIT,"[5EMA] SL HIT XAUUSD (5m · 5 EMA setup) | SELL entry 3,632.30 closed at 3,635.30. | Result: -1.0R (before costs) |  | Spot XAUUSD equivalent (futures +12.97 vs spot): | Entry 3,619.33 | Exit 3,622.33"
 29 Dec 14:30 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] SL HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,210.95 closed at 25,172.65. | Result: -1.0R (before costs)"
+29 Dec 15:00 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,219.95 closed at 25,150.95. | Result: +3.0R (before costs)"
