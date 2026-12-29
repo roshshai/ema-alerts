@@ -420,17 +420,13 @@ def check_5ema(state, now, today, outbox, gaps):
                 f"Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
                 + spot_block(name, {"Entry ~": entry, "SL": sl, "Target": tp}, gaps)))
 
-# ───────────────────── 9/21 EMA + swing break (Nifty, Generous Gyan reel) ─────────────────────
+# ───────────────────── 9/21 EMA swing (Nifty 5m, zip version) ─────────────────────
 def check_921(state, now, today, outbox, gaps):
-    """[9/21 SWING] Nifty 5m only. 9 EMA crosses 21 EMA, then candle closes
-    beyond prior swing high/low -> entry. SL beyond 21 EMA, target 3R.
-    One entry alert per trade, then TP/SL HIT. Backtest 60d: PF 1.68 (small
-    sample, paper-trade only). Gold/silver/BTC failed 1yr backtest."""
-    for rr_target, tag in ((3.0, "[9/21 SWING]"), (1.0, "[9/21 SWING 1:1]")):
-        _check_921_rr(state, now, today, outbox, rr_target, tag)
-
-def _check_921_rr(state, now, today, outbox, rr_target, tag):
-    name, sym, kind, tf = "NIFTY", "^NSEI", "index", "5m"
+    """[9/21 SWING] Nifty 5m. Cross -> SETUP alert. Swing = 10 candles before
+    cross. Entry on candle close beyond swing before 15:00 IST, SL 21 EMA -/+ 5,
+    TARGET alerts at 1:1/1:2/1:3, EXIT at SL, 1:3 or 15:20 IST.
+    Backtest 60d Nifty: 1:1 +19.6R, 1:2 +29.2R, 1:3 +34.1R (76 trades, paper only)."""
+    name, sym, kind, tf, buf = "NIFTY", "^NSEI", "index", "5m", 5.0
     interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
     data = fetch(interval, period, [sym])
     if sym not in data:
@@ -440,30 +436,37 @@ def _check_921_rr(state, now, today, outbox, rr_target, tag):
     if len(t) < 80:
         return
     e9, e21 = ema(c, 9), ema(c, 21)
-    key = f"921|NIFTY|5m|{rr_target:g}R"
-    ks = state["keys"].setdefault(key, {})
-    if ks.get("day") != today:
-        ks["day"], ks["count"] = today, 0
+    ks = state["keys"].setdefault("921|NIFTY|5m", {})
     i = len(t) - 1
+    ist_min = ((int(t[i]) + IST) % 86400) // 60
     tr = ks.get("trade")
     if tr:
+        side, entry, sl, risk = tr["side"], tr["entry"], tr["sl"], tr["risk"]
+        word = "BUY" if side > 0 else "SELL"
         for k in range(len(t)):
             if int(t[k]) <= tr["bar"]:
                 continue
-            hit = None
-            if tr["side"] > 0:
-                if l[k] <= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
-                elif h[k] >= tr["tp"]: hit = ("TP HIT", tr["tp"], rr_target)
-            else:
-                if h[k] >= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
-                elif l[k] <= tr["tp"]: hit = ("TP HIT", tr["tp"], rr_target)
-            if hit:
-                label, px, r = hit
-                word = "BUY" if tr["side"] > 0 else "SELL"
+            kmin = ((int(t[k]) + IST) % 86400) // 60
+            for rr in (1, 2, 3):
+                if rr in tr.get("hit", []):
+                    continue
+                tp = entry + side * rr * risk
+                if (side > 0 and h[k] >= tp) or (side < 0 and l[k] <= tp):
+                    tr.setdefault("hit", []).append(rr)
+                    outbox.append((int(t[k]) + bar_sec, name, tf, "921-TARGET",
+                        f"[9/21 SWING] TARGET 1:{rr} HIT {name} ({tf})\n"
+                        f"{word} entry {fmt(entry)} -> {fmt(tp)} (+{rr}R before costs)"))
+            exit_px = why = None
+            if side > 0 and l[k] <= sl: exit_px, why = sl, "SL HIT"
+            elif side < 0 and h[k] >= sl: exit_px, why = sl, "SL HIT"
+            elif 3 in tr.get("hit", []): exit_px, why = entry + side * 3 * risk, "1:3 TARGET"
+            elif kmin >= 920: exit_px, why = float(c[k]), "15:20 SQUARE-OFF"
+            if exit_px is not None:
+                r = (exit_px - entry) * side / risk
+                plans = " · ".join(f"1:{rr} {'+' if rr in tr.get('hit',[]) else ''}{rr if rr in tr.get('hit',[]) else round(r,1)}R" for rr in (1,2,3))
                 outbox.append((int(t[k]) + bar_sec, name, tf, "921-EXIT",
-                    f"{tag} {label} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
-                    f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
-                    f"Result: {r:+.1f}R (before costs)"))
+                    f"[9/21 SWING] EXIT {name} ({tf}) — {why}\n"
+                    f"{word} entry {fmt(entry)} closed at {fmt(exit_px)}.\nPlans: {plans} (before costs)"))
                 ks["trade"] = None
                 break
         if ks.get("trade"):
@@ -471,37 +474,44 @@ def _check_921_rr(state, now, today, outbox, rr_target, tag):
     if int(t[i]) <= ks.get("last_bar", 0):
         return
     ks["last_bar"] = int(t[i])
-    if not in_session(kind, int(t[i])) or ks.get("count", 0) >= 4:
+    if not in_session(kind, int(t[i])):
+        ks["setup"] = None
         return
-    # find most recent 9/21 cross within last 40 bars, swing before it
-    side = swing = cross_bar = None
-    for j in range(i, max(i - 40, 25), -1):
-        if e9[j-1] <= e21[j-1] and e9[j] > e21[j]:
-            side, swing, cross_bar = 1, float(max(h[j-20:j])), int(t[j]); break
-        if e9[j-1] >= e21[j-1] and e9[j] < e21[j]:
-            side, swing, cross_bar = -1, float(min(l[j-20:j])), int(t[j]); break
-    if not side or cross_bar == ks.get("last_cross"):
-        return
-    if side > 0 and not (c[i] > swing and c[i-1] <= swing):
-        return
-    if side < 0 and not (c[i] < swing and c[i-1] >= swing):
-        return
-    entry = float(c[i])
-    sl = float(e21[i] - 5) if side > 0 else float(e21[i] + 5)
-    risk = abs(entry - sl)
-    if risk < 5:
-        return
-    ks["last_cross"] = cross_bar
-    ks["count"] = ks.get("count", 0) + 1
-    tp = entry + side * rr_target * risk
-    ks["trade"] = {"side": side, "entry": entry, "sl": sl, "tp": tp, "bar": int(t[i])}
-    word = "BUY" if side > 0 else "SELL"
-    outbox.append((int(t[i]) + bar_sec, name, tf, "921",
-        f"{tag} {word} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
-        f"Entry ~{fmt(entry)}\nSL {fmt(sl)} (21 EMA ke paar)\nTarget {fmt(tp)} ({rr_target:g}R)\n"
-        f"9 EMA ne 21 EMA cross kiya, swing {'high' if side>0 else 'low'} break confirm.\n"
-        f"Next alert only on TP or SL hit. Paper-trade only, small-sample backtest. Not financial advice."))
-
+    setup = ks.get("setup")
+    if setup:
+        side, lvl = setup["side"], setup["lvl"]
+        if (side > 0 and e9[i] < e21[i]) or (side < 0 and e9[i] > e21[i]):
+            ks["setup"] = None
+        elif ist_min < 900 and ((side > 0 and c[i] > lvl) or (side < 0 and c[i] < lvl)):
+            entry = float(c[i])
+            sl = float(e21[i] - buf) if side > 0 else float(e21[i] + buf)
+            risk = abs(entry - sl)
+            if risk > 0:
+                ks["trade"] = {"side": side, "entry": entry, "sl": sl, "risk": risk,
+                               "bar": int(t[i]), "hit": []}
+                ks["setup"] = None
+                word = "BUY" if side > 0 else "SELL"
+                tg = " · ".join(f"1:{rr} {fmt(entry + side*rr*risk)}" for rr in (1,2,3))
+                outbox.append((int(t[i]) + bar_sec, name, tf, "921",
+                    f"[9/21 SWING] {word} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
+                    f"Entry {fmt(entry)} (candle closed {'above' if side>0 else 'below'} swing {fmt(lvl)})\n"
+                    f"SL {fmt(sl)} (21 EMA {'-' if side>0 else '+'}5) · risk {risk:.1f} pts\n"
+                    f"Targets: {tg}\nSquare-off 15:20 IST. Paper-trade only. Not financial advice."))
+                return
+            ks["setup"] = None
+    if not ks.get("setup") and not ks.get("trade"):
+        if e9[i-1] <= e21[i-1] and e9[i] > e21[i]:
+            lvl = float(max(h[i-10:i]))
+            ks["setup"] = {"side": 1, "lvl": lvl}
+            outbox.append((int(t[i]) + bar_sec, name, tf, "921-SETUP",
+                f"[9/21 SWING] SETUP {name} ({tf}): 9 EMA crossed above 21 EMA.\n"
+                f"Swing high {fmt(lvl)} — candle iske upar close de to BUY. Abhi entry nahi."))
+        elif e9[i-1] >= e21[i-1] and e9[i] < e21[i]:
+            lvl = float(min(l[i-10:i]))
+            ks["setup"] = {"side": -1, "lvl": lvl}
+            outbox.append((int(t[i]) + bar_sec, name, tf, "921-SETUP",
+                f"[9/21 SWING] SETUP {name} ({tf}): 9 EMA crossed below 21 EMA.\n"
+                f"Swing low {fmt(lvl)} — candle iske neeche close de to SELL. Abhi entry nahi."))
 
 def main():
     now = int(time.time())
