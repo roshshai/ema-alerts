@@ -415,7 +415,7 @@ def check_5ema(state, now, today, outbox, gaps):
             word = "BUY" if direc > 0 else "SELL"
             outbox.append((int(t[i]) + bar_sec, name, tf, "5EMA",
                 f"[5EMA] {word} {name} ({tf} \u00b7 5 EMA setup)\n"
-                f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (3R)\n"
+                f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} ({rr_target:g}R)\n"
                 f"Setup candle {'below' if direc > 0 else 'above'} 5 EMA, break confirmed.\n"
                 f"Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
                 + spot_block(name, {"Entry ~": entry, "SL": sl, "Target": tp}, gaps)))
@@ -426,6 +426,10 @@ def check_921(state, now, today, outbox, gaps):
     beyond prior swing high/low -> entry. SL beyond 21 EMA, target 3R.
     One entry alert per trade, then TP/SL HIT. Backtest 60d: PF 1.68 (small
     sample, paper-trade only). Gold/silver/BTC failed 1yr backtest."""
+    for rr_target, tag in ((3.0, "[9/21 SWING]"), (1.0, "[9/21 SWING 1:1]")):
+        _check_921_rr(state, now, today, outbox, rr_target, tag)
+
+def _check_921_rr(state, now, today, outbox, rr_target, tag):
     name, sym, kind, tf = "NIFTY", "^NSEI", "index", "5m"
     interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
     data = fetch(interval, period, [sym])
@@ -436,7 +440,7 @@ def check_921(state, now, today, outbox, gaps):
     if len(t) < 80:
         return
     e9, e21 = ema(c, 9), ema(c, 21)
-    key = "921|NIFTY|5m"
+    key = f"921|NIFTY|5m|{rr_target:g}R"
     ks = state["keys"].setdefault(key, {})
     if ks.get("day") != today:
         ks["day"], ks["count"] = today, 0
@@ -449,15 +453,15 @@ def check_921(state, now, today, outbox, gaps):
             hit = None
             if tr["side"] > 0:
                 if l[k] <= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
-                elif h[k] >= tr["tp"]: hit = ("TP HIT", tr["tp"], 3.0)
+                elif h[k] >= tr["tp"]: hit = ("TP HIT", tr["tp"], rr_target)
             else:
                 if h[k] >= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
-                elif l[k] <= tr["tp"]: hit = ("TP HIT", tr["tp"], 3.0)
+                elif l[k] <= tr["tp"]: hit = ("TP HIT", tr["tp"], rr_target)
             if hit:
                 label, px, r = hit
                 word = "BUY" if tr["side"] > 0 else "SELL"
                 outbox.append((int(t[k]) + bar_sec, name, tf, "921-EXIT",
-                    f"[9/21 SWING] {label} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
+                    f"{tag} {label} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
                     f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
                     f"Result: {r:+.1f}R (before costs)"))
                 ks["trade"] = None
@@ -489,12 +493,12 @@ def check_921(state, now, today, outbox, gaps):
         return
     ks["last_cross"] = cross_bar
     ks["count"] = ks.get("count", 0) + 1
-    tp = entry + side * 3 * risk
+    tp = entry + side * rr_target * risk
     ks["trade"] = {"side": side, "entry": entry, "sl": sl, "tp": tp, "bar": int(t[i])}
     word = "BUY" if side > 0 else "SELL"
     outbox.append((int(t[i]) + bar_sec, name, tf, "921",
-        f"[9/21 SWING] {word} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
-        f"Entry ~{fmt(entry)}\nSL {fmt(sl)} (21 EMA ke paar)\nTarget {fmt(tp)} (3R)\n"
+        f"{tag} {word} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
+        f"Entry ~{fmt(entry)}\nSL {fmt(sl)} (21 EMA ke paar)\nTarget {fmt(tp)} ({rr_target:g}R)\n"
         f"9 EMA ne 21 EMA cross kiya, swing {'high' if side>0 else 'low'} break confirm.\n"
         f"Next alert only on TP or SL hit. Paper-trade only, small-sample backtest. Not financial advice."))
 
