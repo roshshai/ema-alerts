@@ -146,3 +146,5 @@ time_ist,asset,timeframe,event,details
 29 Dec 02:50 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 48,671.73 closed at 48,748.70. | Result: -1.0R (before costs)"
 29 Dec 05:15 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 48,386.30 closed at 48,885.17. | Result: +3.0R (before costs)"
 29 Dec 05:15 IST,XAUUSD,15m,5EMA-EXIT,"[5EMA] TP HIT XAUUSD (15m · 5 EMA setup) | BUY entry 3,601.70 closed at 3,620.90. | Result: +3.0R (before costs) |  | Spot XAUUSD equivalent (futures +10.66 vs spot): | Entry 3,591.04 | Exit 3,610.24"
+29 Dec 10:00 IST,NIFTY,5m,5EMA,"[5EMA] SELL NIFTY (5m · 5 EMA setup) | Entry ~25,400.05 | SL 25,428.85 | Target 25,313.65 (3R) | Setup candle above 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
+29 Dec 10:00 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,292.90 closed at 25,418.60. | Result: +3.0R (before costs)"
