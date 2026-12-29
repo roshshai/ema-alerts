@@ -160,3 +160,5 @@ time_ist,asset,timeframe,event,details
 29 Dec 10:25 IST,NIFTY,5m,5EMA,"[5EMA] SELL NIFTY (5m · 5 EMA setup) | Entry ~25,400.05 | SL 25,428.85 | Target 25,313.65 (3R) | Setup candle above 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
 29 Dec 10:00 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,292.90 closed at 25,418.60. | Result: +3.0R (before costs)"
 29 Dec 10:30 IST,NIFTY,5m,5EMA,"[5EMA] SELL NIFTY (5m · 5 EMA setup) | Entry ~25,400.05 | SL 25,428.85 | Target 25,313.65 (3R) | Setup candle above 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
+29 Dec 10:00 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,292.90 closed at 25,418.60. | Result: +3.0R (before costs)"
+29 Dec 10:35 IST,NIFTY,5m,5EMA,"[5EMA] SELL NIFTY (5m · 5 EMA setup) | Entry ~25,400.05 | SL 25,428.85 | Target 25,313.65 (3R) | Setup candle above 5 EMA, break confirmed. | Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
