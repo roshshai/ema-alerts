@@ -420,6 +420,85 @@ def check_5ema(state, now, today, outbox, gaps):
                 f"Next alert only on TP or SL hit. Paper-trade candidate. Not financial advice."
                 + spot_block(name, {"Entry ~": entry, "SL": sl, "Target": tp}, gaps)))
 
+# ───────────────────── 9/21 EMA + swing break (Nifty, Generous Gyan reel) ─────────────────────
+def check_921(state, now, today, outbox, gaps):
+    """[9/21 SWING] Nifty 5m only. 9 EMA crosses 21 EMA, then candle closes
+    beyond prior swing high/low -> entry. SL beyond 21 EMA, target 3R.
+    One entry alert per trade, then TP/SL HIT. Backtest 60d: PF 1.68 (small
+    sample, paper-trade only). Gold/silver/BTC failed 1yr backtest."""
+    name, sym, kind, tf = "NIFTY", "^NSEI", "index", "5m"
+    interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
+    data = fetch(interval, period, [sym])
+    if sym not in data:
+        return
+    d = to_arrays(data[sym], bar_sec, now)
+    t, h, l, c = d["t"], d["h"], d["l"], d["c"]
+    if len(t) < 80:
+        return
+    e9, e21 = ema(c, 9), ema(c, 21)
+    key = "921|NIFTY|5m"
+    ks = state["keys"].setdefault(key, {})
+    if ks.get("day") != today:
+        ks["day"], ks["count"] = today, 0
+    i = len(t) - 1
+    tr = ks.get("trade")
+    if tr:
+        for k in range(len(t)):
+            if int(t[k]) <= tr["bar"]:
+                continue
+            hit = None
+            if tr["side"] > 0:
+                if l[k] <= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
+                elif h[k] >= tr["tp"]: hit = ("TP HIT", tr["tp"], 3.0)
+            else:
+                if h[k] >= tr["sl"]: hit = ("SL HIT", tr["sl"], -1.0)
+                elif l[k] <= tr["tp"]: hit = ("TP HIT", tr["tp"], 3.0)
+            if hit:
+                label, px, r = hit
+                word = "BUY" if tr["side"] > 0 else "SELL"
+                outbox.append((int(t[k]) + bar_sec, name, tf, "921-EXIT",
+                    f"[9/21 SWING] {label} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
+                    f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
+                    f"Result: {r:+.1f}R (before costs)"))
+                ks["trade"] = None
+                break
+        if ks.get("trade"):
+            return
+    if int(t[i]) <= ks.get("last_bar", 0):
+        return
+    ks["last_bar"] = int(t[i])
+    if not in_session(kind, int(t[i])) or ks.get("count", 0) >= 4:
+        return
+    # find most recent 9/21 cross within last 40 bars, swing before it
+    side = swing = cross_bar = None
+    for j in range(i, max(i - 40, 25), -1):
+        if e9[j-1] <= e21[j-1] and e9[j] > e21[j]:
+            side, swing, cross_bar = 1, float(max(h[j-20:j])), int(t[j]); break
+        if e9[j-1] >= e21[j-1] and e9[j] < e21[j]:
+            side, swing, cross_bar = -1, float(min(l[j-20:j])), int(t[j]); break
+    if not side or cross_bar == ks.get("last_cross"):
+        return
+    if side > 0 and not (c[i] > swing and c[i-1] <= swing):
+        return
+    if side < 0 and not (c[i] < swing and c[i-1] >= swing):
+        return
+    entry = float(c[i])
+    sl = float(e21[i] - 5) if side > 0 else float(e21[i] + 5)
+    risk = abs(entry - sl)
+    if risk < 5:
+        return
+    ks["last_cross"] = cross_bar
+    ks["count"] = ks.get("count", 0) + 1
+    tp = entry + side * 3 * risk
+    ks["trade"] = {"side": side, "entry": entry, "sl": sl, "tp": tp, "bar": int(t[i])}
+    word = "BUY" if side > 0 else "SELL"
+    outbox.append((int(t[i]) + bar_sec, name, tf, "921",
+        f"[9/21 SWING] {word} {name} ({tf} \u00b7 9/21 EMA swing setup)\n"
+        f"Entry ~{fmt(entry)}\nSL {fmt(sl)} (21 EMA ke paar)\nTarget {fmt(tp)} (3R)\n"
+        f"9 EMA ne 21 EMA cross kiya, swing {'high' if side>0 else 'low'} break confirm.\n"
+        f"Next alert only on TP or SL hit. Paper-trade only, small-sample backtest. Not financial advice."))
+
+
 def main():
     now = int(time.time())
     today = (now + IST) // 86400
@@ -452,6 +531,10 @@ def main():
         check_5ema(state, now, today, outbox, gaps)
     except Exception as e:
         print(f"5EMA check failed: {e}", file=sys.stderr)
+    try:
+        check_921(state, now, today, outbox, gaps)
+    except Exception as e:
+        print(f"9/21 swing check failed: {e}", file=sys.stderr)
     for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
         if send(text):
             log_row(ts, name, tf, ev, text)
