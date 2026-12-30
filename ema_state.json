@@ -15,7 +15,6 @@
    0.211
   ],
   "XAUUSD": [
-   10.06,
    9.975,
    10.685,
    10.105,
@@ -26,7 +25,8 @@
    9.11,
    10.265,
    12.85,
-   13.95
+   13.95,
+   10.38
   ]
  },
  "guard": {
@@ -36,14 +36,14 @@
   "5EMA|BTCUSD|15m": {
    "count": 3,
    "day": 20817,
-   "last_bar": 1798624800,
+   "last_bar": 1798625700,
    "last_setup": 1798605900,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20817,
-   "last_bar": 1798626000,
+   "last_bar": 1798626300,
    "last_setup": 1798578300,
    "trade": null
   },
@@ -64,7 +64,7 @@
   "5EMA|XAUUSD|15m": {
    "count": 1,
    "day": 20817,
-   "last_bar": 1798624800,
+   "last_bar": 1798625700,
    "last_setup": 1798615800,
    "trade": null
   },
