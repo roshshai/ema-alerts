@@ -202,3 +202,4 @@ time_ist,asset,timeframe,event,details
 30 Dec 10:00 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,186.80 closed at 25,274.11. | Result: +3.0R (before costs)"
 30 Dec 10:40 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,466.40 closed at 25,376.70. | Result: +3.0R (before costs)"
 30 Dec 11:00 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 47,874.83 closed at 48,551.23. | Result: +3.0R (before costs)"
+30 Dec 11:05 IST,NIFTY,5m,921-SETUP,"[9/21 SWING] SETUP NIFTY (5m): 9 EMA crossed below 21 EMA. | Swing low 25,329.70 — candle iske neeche close de to SELL. Abhi entry nahi."
