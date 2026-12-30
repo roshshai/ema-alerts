@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.243,
    0.193,
    0.107,
    0.092,
@@ -12,10 +11,10 @@
    0.185,
    0.131,
    0.175,
-   0.155
+   0.155,
+   0.138
   ],
   "XAUUSD": [
-   13.36,
    10.51,
    8.04,
    3.0,
@@ -26,7 +25,8 @@
    10.09,
    11.265,
    14.195,
-   12.595
+   12.595,
+   11.055
   ]
  },
  "guard": {
@@ -36,35 +36,41 @@
   "5EMA|BTCUSD|15m": {
    "count": 3,
    "day": 20817,
-   "last_bar": 1798618500,
+   "last_bar": 1798619400,
    "last_setup": 1798605900,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20817,
-   "last_bar": 1798619700,
+   "last_bar": 1798620000,
    "last_setup": 1798578300,
    "trade": null
   },
   "5EMA|NIFTY|15m": {
-   "count": 3,
+   "count": 4,
    "day": 20817,
-   "last_bar": 1798618500,
-   "last_setup": 1798534800,
-   "trade": null
+   "last_bar": 1798619400,
+   "last_setup": 1798618500,
+   "trade": {
+    "bar": 1798619400,
+    "entry": 25092.30078125,
+    "side": 1,
+    "sl": 25061.25,
+    "tp": 25185.453125
+   }
   },
   "5EMA|NIFTY|5m": {
    "count": 1,
    "day": 20817,
-   "last_bar": 1798619700,
+   "last_bar": 1798620000,
    "last_setup": 1798604100,
    "trade": null
   },
   "5EMA|XAUUSD|15m": {
    "count": 1,
    "day": 20817,
-   "last_bar": 1798618500,
+   "last_bar": 1798619400,
    "last_setup": 1798615800,
    "trade": null
   },
@@ -82,7 +88,7 @@
    }
   },
   "921|NIFTY|5m": {
-   "last_bar": 1798619700,
+   "last_bar": 1798620000,
    "setup": null,
    "trade": null
   },
@@ -123,7 +129,7 @@
    "trade": null
   },
   "NIFTY|1h": {
-   "last_bar": 1798613100,
+   "last_bar": 1798616700,
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
@@ -145,7 +151,7 @@
    "trade": null
   },
   "SENSEX|1h": {
-   "last_bar": 1798613100,
+   "last_bar": 1798616700,
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
