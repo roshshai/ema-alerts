@@ -224,3 +224,4 @@ time_ist,asset,timeframe,event,details
 30 Dec 21:35 IST,XAUUSD,5m,5EMA-EXIT,"[5EMA] TP HIT XAUUSD (5m · 5 EMA setup) | SELL entry 3,563.90 closed at 3,545.90. | Result: +3.0R (before costs) |  | Spot XAUUSD equivalent (futures +14.46 vs spot): | Entry 3,549.44 | Exit 3,531.44"
 30 Dec 23:30 IST,XAGUSD,1h,EXIT,EXIT XAGUSD (1h · EMA 9/15) SHORT | Closed at 40.57 by 3R target. | Trade result: +3.00R (before costs) |  | Spot XAGUSD equivalent (futures +0.24 vs spot): | Closed at 40.33
 30 Dec 23:30 IST,BTCUSD,1h,PULLBACK-EXIT,"[PULLBACK 5R] SL HIT BTCUSD (1h · pullback setup) | BUY entry 48,833.68 closed at 48,496.21. | Result: -1.0R (before costs)"
+31 Dec 00:25 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (5m · 5 EMA setup) | SELL entry 48,394.98 closed at 48,294.15. | Result: +3.0R (before costs)"
