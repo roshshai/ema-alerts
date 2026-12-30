@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.176,
    0.185,
    0.068,
    0.055,
@@ -12,10 +11,10 @@
    0.078,
    0.118,
    0.274,
-   0.25
+   0.25,
+   0.131
   ],
   "XAUUSD": [
-   9.14,
    14.6,
    11.165,
    6.63,
@@ -26,7 +25,8 @@
    7.735,
    9.63,
    14.095,
-   13.025
+   13.025,
+   9.085
   ]
  },
  "guard": {
@@ -36,48 +36,48 @@
   "5EMA|BTCUSD|15m": {
    "count": 3,
    "day": 20817,
-   "last_bar": 1798611300,
+   "last_bar": 1798612200,
    "last_setup": 1798605900,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20817,
-   "last_bar": 1798612500,
+   "last_bar": 1798612800,
    "last_setup": 1798578300,
    "trade": null
   },
   "5EMA|NIFTY|15m": {
-   "count": 2,
+   "count": 3,
    "day": 20817,
-   "last_bar": 1798611300,
-   "last_setup": 1798610400,
+   "last_bar": 1798612200,
+   "last_setup": 1798534800,
    "trade": {
-    "bar": 1798611300,
-    "entry": 25283.400390625,
+    "bar": 1798612200,
+    "entry": 25186.80078125,
     "side": 1,
-    "sl": 25240.94921875,
-    "tp": 25410.75390625
+    "sl": 25157.69921875,
+    "tp": 25274.10546875
    }
   },
   "5EMA|NIFTY|5m": {
    "count": 1,
    "day": 20817,
-   "last_bar": 1798612500,
+   "last_bar": 1798612800,
    "last_setup": 1798604100,
    "trade": null
   },
   "5EMA|XAUUSD|15m": {
    "count": 0,
    "day": 20817,
-   "last_bar": 1798611300,
+   "last_bar": 1798612200,
    "last_setup": 1798546500,
    "trade": null
   },
   "5EMA|XAUUSD|5m": {
    "count": 0,
    "day": 20817,
-   "last_bar": 1798612200,
+   "last_bar": 1798612500,
    "last_setup": 1798532400,
    "trade": null
   },
@@ -87,7 +87,9 @@
    "trade": {
     "bar": 1798608900,
     "entry": 25301.650390625,
-    "hit": [],
+    "hit": [
+     1
+    ],
     "risk": 66.18458052725327,
     "side": -1,
     "sl": 25367.834971152253
@@ -130,7 +132,7 @@
    "trade": null
   },
   "NIFTY|1h": {
-   "last_bar": 1798605900,
+   "last_bar": 1798609500,
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
@@ -152,7 +154,7 @@
    "trade": null
   },
   "SENSEX|1h": {
-   "last_bar": 1798605900,
+   "last_bar": 1798609500,
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
@@ -217,5 +219,5 @@
   }
  },
  "last_heartbeat": "2026-12-30",
- "sent_since_heartbeat": 7
+ "sent_since_heartbeat": 9
 }

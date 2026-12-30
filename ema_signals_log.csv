@@ -206,3 +206,5 @@ time_ist,asset,timeframe,event,details
 30 Dec 11:10 IST,NIFTY,5m,921,"[9/21 SWING] SELL NIFTY (5m · 9/21 EMA swing setup) | Entry 25,301.65 (candle closed below swing 25,329.70) | SL 25,367.83 (21 EMA +5) · risk 66.2 pts | Targets: 1:1 25,235.47 · 1:2 25,169.28 · 1:3 25,103.10 | Square-off 15:20 IST. Paper-trade only. Not financial advice."
 30 Dec 11:15 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 47,921.54 closed at 48,149.62. | Result: +3.0R (before costs)"
 30 Dec 11:30 IST,BTCUSD,1h,PULLBACK-EXIT,"[PULLBACK 5R] SL HIT BTCUSD (1h · pullback setup) | SELL entry 48,227.65 closed at 48,578.47. | Result: -1.0R (before costs)"
+30 Dec 12:15 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] SL HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,283.40 closed at 25,240.95. | Result: -1.0R (before costs)"
+30 Dec 12:15 IST,NIFTY,5m,921-TARGET,"[9/21 SWING] TARGET 1:1 HIT NIFTY (5m) | SELL entry 25,301.65 -> 25,235.47 (+1R before costs)"
