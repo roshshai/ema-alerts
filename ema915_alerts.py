@@ -582,6 +582,120 @@ def check_pullback(state, now, today, outbox, gaps):
             f"Next alert only on TP or SL hit. Paper-trade only. Not financial advice."
             + spot_block(name, {"Entry ~": entry, "SL": sl, "Target": tp}, gaps)))
 
+# ───────────────────── Shaakuni OB 1H (gold + BTC) ─────────────────────
+def _atr(h, l, c, n=14):
+    import math
+    out=[None]*len(c); trs=[]
+    for i in range(len(c)):
+        if i==0: tr=h[i]-l[i]
+        else: tr=max(h[i]-l[i], abs(h[i]-c[i-1]), abs(l[i]-c[i-1]))
+        trs.append(tr)
+        if i>=n:
+            out[i]=sum(trs[i-n+1:i+1])/n if out[i-1] is None else (out[i-1]*(n-1)+tr)/n
+    return out
+
+def check_shaakuni(state, now, today, outbox, gaps):
+    """[SHAAKUNI OB] Fresh order block (swing break + 0.7 ATR impulse, Pine v1.4.0
+    logic), entry on first touch of zone, SL beyond zone, target 2R, 1H.
+    Backtest ~1yr: gold 195 trades +22.4R PF 1.18; BTC 201 +27.3R PF 1.21.
+    Win rate ~40%. Paper-trade only."""
+    for name, sym in (("XAUUSD", "GC=F"), ("BTCUSD", "BTC-USD")):
+        tf="1h"; interval, period, bar_sec, _, _ = TIMEFRAMES[tf]
+        data=fetch(interval, period, [sym])
+        if sym not in data: continue
+        d=to_arrays(data[sym], bar_sec, now)
+        t,o,h,l,c=d["t"],d["o"],d["h"],d["l"],d["c"]
+        if len(t)<120: continue
+        ks=state["keys"].setdefault(f"SHAAKUNI|{name}|1h", {})
+        zones=ks.setdefault("zones", [])
+        # exit check
+        tr=ks.get("trade")
+        if tr:
+            for k in range(len(t)):
+                if int(t[k])<=tr["bar"]: continue
+                hit=None
+                if tr["side"]>0:
+                    if l[k]<=tr["sl"]: hit=("SL HIT",tr["sl"],-1.0)
+                    elif h[k]>=tr["tp"]: hit=("TP HIT",tr["tp"],2.0)
+                else:
+                    if h[k]>=tr["sl"]: hit=("SL HIT",tr["sl"],-1.0)
+                    elif l[k]<=tr["tp"]: hit=("TP HIT",tr["tp"],2.0)
+                if hit:
+                    label,px,r=hit; word="BUY" if tr["side"]>0 else "SELL"
+                    outbox.append((int(t[k])+bar_sec,name,tf,"SHAAKUNI-EXIT",
+                        f"[SHAAKUNI OB] {label} {name} ({tf} \u00b7 order block)\n"
+                        f"{word} entry {fmt(tr['entry'])} closed at {fmt(px)}.\n"
+                        f"Result: {r:+.1f}R (before costs)"
+                        + spot_block(name, {"Entry":tr['entry'],"Exit":px}, gaps)))
+                    ks["trade"]=None; break
+        # detect new zones on latest closed bar only
+        i=len(t)-1
+        if int(t[i])>ks.get("last_bar",0):
+            ks["last_bar"]=int(t[i])
+            a=_atr(h,l,c)
+            if a[i]:
+                # bull
+                hh=float(h[i-1]); hOff=1
+                for k in range(2,11):
+                    if h[i-k]>hh: hh=float(h[i-k]); hOff=k
+                if c[i]>hh and hOff>=3:
+                    mnOff=1; mnLow=float(l[i-1])
+                    for k in range(2,hOff):
+                        if l[i-k]<mnLow: mnLow=float(l[i-k]); mnOff=k
+                    dOff=-1
+                    for k in range(0,mnOff):
+                        oo=mnOff-1-k
+                        if c[i-oo]>o[i-oo] and (c[i-oo]-o[i-oo])>=a[i]*0.7: dOff=oo; break
+                    if dOff>=0:
+                        obOff=mnOff
+                        for j in range(dOff+1,mnOff+1):
+                            if c[i-j]<o[i-j]: obOff=j; break
+                        fresh=all(l[i-k]>h[i-obOff] for k in range(0,obOff-1)) if obOff>=2 else True
+                        if fresh and ks.get("last_bull")!=int(t[i-obOff]):
+                            ks["last_bull"]=int(t[i-obOff])
+                            zones.append({"side":1,"top":float(h[i-obOff]),"bot":float(l[i-obOff]),"created":int(t[i])})
+                ll=float(l[i-1]); lOff=1
+                for k in range(2,11):
+                    if l[i-k]<ll: ll=float(l[i-k]); lOff=k
+                if c[i]<ll and lOff>=3:
+                    mxOff=1; mxHigh=float(h[i-1])
+                    for k in range(2,lOff):
+                        if h[i-k]>mxHigh: mxHigh=float(h[i-k]); mxOff=k
+                    dOff=-1
+                    for k in range(0,mxOff):
+                        oo=mxOff-1-k
+                        if c[i-oo]<o[i-oo] and (o[i-oo]-c[i-oo])>=a[i]*0.7: dOff=oo; break
+                    if dOff>=0:
+                        obOff=mxOff
+                        for j in range(dOff+1,mxOff+1):
+                            if c[i-j]>o[i-j]: obOff=j; break
+                        fresh=all(h[i-k]<l[i-obOff] for k in range(0,obOff-1)) if obOff>=2 else True
+                        if fresh and ks.get("last_bear")!=int(t[i-obOff]):
+                            ks["last_bear"]=int(t[i-obOff])
+                            zones.append({"side":-1,"top":float(h[i-obOff]),"bot":float(l[i-obOff]),"created":int(t[i])})
+            ks["zones"]=zones[-30:]
+        # entry: first touch of a fresh zone on latest bar, no open trade
+        if ks.get("trade"): continue
+        for z in list(ks.get("zones",[])):
+            if z["created"]>=int(t[i]): continue
+            if h[i]>=z["bot"] and l[i]<=z["top"]:
+                ks["zones"].remove(z)
+                side=z["side"]
+                entry=float(z["top"]) if side>0 else float(z["bot"])
+                sl=float(z["bot"]) if side>0 else float(z["top"])
+                risk=abs(entry-sl)
+                if risk<=0: continue
+                tp=entry+side*2*risk
+                ks["trade"]={"side":side,"entry":entry,"sl":sl,"tp":tp,"bar":int(t[i])}
+                word="BUY" if side>0 else "SELL"
+                outbox.append((int(t[i])+bar_sec,name,tf,"SHAAKUNI",
+                    f"[SHAAKUNI OB] {word} {name} ({tf} \u00b7 order block)\n"
+                    f"Entry ~{fmt(entry)}\nSL {fmt(sl)}\nTarget {fmt(tp)} (2R)\n"
+                    f"Fresh order block touch hua. Win rate ~40% hai, chhota risk rakho.\n"
+                    f"Next alert only on TP or SL hit. Paper-trade only. Not financial advice."
+                    + spot_block(name, {"Entry ~":entry,"SL":sl,"Target":tp}, gaps)))
+                break
+
 
 def main():
     now = int(time.time())
@@ -623,6 +737,10 @@ def main():
         check_pullback(state, now, today, outbox, gaps)
     except Exception as e:
         print(f"pullback check failed: {e}", file=sys.stderr)
+    try:
+        check_shaakuni(state, now, today, outbox, gaps)
+    except Exception as e:
+        print(f"shaakuni check failed: {e}", file=sys.stderr)
     for ts, name, tf, ev, text in sorted(outbox, key=lambda e: e[0]):
         if send(text):
             log_row(ts, name, tf, ev, text)
