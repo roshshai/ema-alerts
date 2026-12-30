@@ -200,3 +200,4 @@ time_ist,asset,timeframe,event,details
 30 Dec 02:30 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 47,883.50 closed at 47,927.81. | Result: -1.0R (before costs)"
 30 Dec 03:30 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 47,997.22 closed at 48,071.91. | Result: -1.0R (before costs)"
 30 Dec 10:00 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,186.80 closed at 25,274.11. | Result: +3.0R (before costs)"
+30 Dec 10:40 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,466.40 closed at 25,376.70. | Result: +3.0R (before costs)"
