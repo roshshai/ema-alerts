@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.232,
    0.224,
    0.13,
    -0.036,
@@ -12,10 +11,10 @@
    0.135,
    0.15,
    0.23,
-   0.196
+   0.196,
+   0.242
   ],
   "XAUUSD": [
-   12.285,
    14.995,
    10.795,
    6.22,
@@ -26,7 +25,8 @@
    13.485,
    8.115,
    10.04,
-   11.785
+   11.785,
+   13.145
   ]
  },
  "guard": {
@@ -36,14 +36,14 @@
   "5EMA|BTCUSD|15m": {
    "count": 3,
    "day": 20817,
-   "last_bar": 1798633800,
+   "last_bar": 1798634700,
    "last_setup": 1798605900,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20817,
-   "last_bar": 1798635000,
+   "last_bar": 1798635300,
    "last_setup": 1798578300,
    "trade": null
   },
@@ -64,14 +64,14 @@
   "5EMA|XAUUSD|15m": {
    "count": 1,
    "day": 20817,
-   "last_bar": 1798633800,
+   "last_bar": 1798634700,
    "last_setup": 1798615800,
    "trade": null
   },
   "5EMA|XAUUSD|5m": {
    "count": 2,
    "day": 20817,
-   "last_bar": 1798634700,
+   "last_bar": 1798635000,
    "last_setup": 1798617600,
    "trade": null
   },
@@ -102,7 +102,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798628400,
+   "last_bar": 1798632000,
    "trade": {
     "R": 1044.70703125,
     "entry": 49229.94140625,
@@ -121,7 +121,7 @@
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
-   "last_bar": 1798628400,
+   "last_bar": 1798632000,
    "trade": null
   },
   "PULLBACK|XAUUSD|1h": {
@@ -143,7 +143,7 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798628400,
+   "last_bar": 1798632000,
    "last_bull": 1798603200,
    "zones": [
     {
@@ -155,7 +155,7 @@
    ]
   },
   "SHAAKUNI|XAUUSD|1h": {
-   "last_bar": 1798628400,
+   "last_bar": 1798632000,
    "zones": []
   },
   "XAGUSD|15m": {
@@ -170,7 +170,7 @@
    }
   },
   "XAGUSD|1h": {
-   "last_bar": 1798628400,
+   "last_bar": 1798632000,
    "trade": {
     "R": 0.7550010681152344,
     "entry": 42.834999084472656,
@@ -192,7 +192,7 @@
    }
   },
   "XAUUSD|1h": {
-   "last_bar": 1798628400,
+   "last_bar": 1798632000,
    "trade": {
     "R": 35.099853515625,
     "entry": 3602.60009765625,
