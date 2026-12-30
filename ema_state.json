@@ -1,7 +1,6 @@
 {
  "gap_hist": {
   "XAGUSD": [
-   0.263,
    0.2,
    0.13,
    0.198,
@@ -12,10 +11,10 @@
    0.157,
    0.157,
    0.263,
-   0.199
+   0.199,
+   0.107
   ],
   "XAUUSD": [
-   12.715,
    9.62,
    8.815,
    12.37,
@@ -26,7 +25,8 @@
    10.685,
    10.105,
    13.44,
-   12.415
+   12.415,
+   9.57
   ]
  },
  "guard": {
@@ -36,35 +36,35 @@
   "5EMA|BTCUSD|15m": {
    "count": 3,
    "day": 20817,
-   "last_bar": 1798623000,
+   "last_bar": 1798623900,
    "last_setup": 1798605900,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20817,
-   "last_bar": 1798624200,
+   "last_bar": 1798624500,
    "last_setup": 1798578300,
    "trade": null
   },
   "5EMA|NIFTY|15m": {
    "count": 4,
    "day": 20817,
-   "last_bar": 1798623000,
+   "last_bar": 1798623900,
    "last_setup": 1798618500,
    "trade": null
   },
   "5EMA|NIFTY|5m": {
    "count": 2,
    "day": 20817,
-   "last_bar": 1798624200,
+   "last_bar": 1798624500,
    "last_setup": 1798620300,
    "trade": null
   },
   "5EMA|XAUUSD|15m": {
    "count": 1,
    "day": 20817,
-   "last_bar": 1798623000,
+   "last_bar": 1798623900,
    "last_setup": 1798615800,
    "trade": null
   },
@@ -82,7 +82,7 @@
    }
   },
   "921|NIFTY|5m": {
-   "last_bar": 1798624200,
+   "last_bar": 1798624500,
    "setup": null,
    "trade": null
   },
@@ -108,7 +108,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798617600,
+   "last_bar": 1798621200,
    "trade": {
     "R": 1044.70703125,
     "entry": 49229.94140625,
@@ -127,7 +127,7 @@
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
-   "last_bar": 1798617600,
+   "last_bar": 1798621200,
    "trade": null
   },
   "PULLBACK|XAUUSD|1h": {
@@ -149,7 +149,7 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798617600,
+   "last_bar": 1798621200,
    "last_bull": 1798603200,
    "zones": [
     {
@@ -161,7 +161,7 @@
    ]
   },
   "SHAAKUNI|XAUUSD|1h": {
-   "last_bar": 1798617600,
+   "last_bar": 1798621200,
    "zones": []
   },
   "XAGUSD|15m": {
@@ -176,7 +176,7 @@
    }
   },
   "XAGUSD|1h": {
-   "last_bar": 1798617600,
+   "last_bar": 1798621200,
    "trade": {
     "R": 0.7550010681152344,
     "entry": 42.834999084472656,
@@ -198,7 +198,7 @@
    }
   },
   "XAUUSD|1h": {
-   "last_bar": 1798617600,
+   "last_bar": 1798621200,
    "trade": {
     "R": 35.099853515625,
     "entry": 3602.60009765625,
