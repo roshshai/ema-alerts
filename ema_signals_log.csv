@@ -253,3 +253,4 @@ time_ist,asset,timeframe,event,details
 31 Dec 13:05 IST,NIFTY,5m,921-TARGET,"[9/21 SWING] TARGET 1:1 HIT NIFTY (5m) | BUY entry 25,147.60 -> 25,204.99 (+1R before costs)"
 31 Dec 13:15 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,074.50 closed at 25,214.75. | Result: +3.0R (before costs)"
 31 Dec 13:30 IST,NIFTY,15m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (15m · 5 EMA setup) | BUY entry 25,092.15 closed at 25,192.80. | Result: +3.0R (before costs)"
+31 Dec 13:35 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,218.70 closed at 25,136.80. | Result: +3.0R (before costs)"
