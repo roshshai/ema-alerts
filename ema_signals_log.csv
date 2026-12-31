@@ -270,3 +270,4 @@ time_ist,asset,timeframe,event,details
 01 Jan 04:00 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 49,114.87 closed at 49,583.47. | Result: +3.0R (before costs)"
 01 Jan 04:15 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 49,120.00 closed at 49,386.21. | Result: +3.0R (before costs)"
 01 Jan 04:40 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (5m · 5 EMA setup) | SELL entry 49,563.04 closed at 49,321.00. | Result: +3.0R (before costs)"
+01 Jan 04:45 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (5m · 5 EMA setup) | SELL entry 49,575.19 closed at 49,447.79. | Result: +3.0R (before costs)"
