@@ -37,14 +37,14 @@
   "5EMA|BTCUSD|15m": {
    "count": 4,
    "day": 20818,
-   "last_bar": 1798697700,
+   "last_bar": 1798698600,
    "last_setup": 1798663500,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20818,
-   "last_bar": 1798698900,
+   "last_bar": 1798699200,
    "last_setup": 1798668900,
    "trade": null
   },
@@ -89,7 +89,7 @@
    "trade": null
   },
   "921|NIFTY|5m": {
-   "last_bar": 1798698900,
+   "last_bar": 1798699200,
    "setup": {
     "lvl": 25067.75,
     "side": -1
@@ -133,7 +133,7 @@
    "trade": null
   },
   "NIFTY|1h": {
-   "last_bar": 1798692300,
+   "last_bar": 1798695900,
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
@@ -161,7 +161,7 @@
    "trade": null
   },
   "SENSEX|1h": {
-   "last_bar": 1798692300,
+   "last_bar": 1798695900,
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
