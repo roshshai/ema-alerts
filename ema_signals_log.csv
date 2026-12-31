@@ -235,3 +235,4 @@ time_ist,asset,timeframe,event,details
 31 Dec 06:30 IST,BTCUSD,1h,SIGNAL,"BUY BTCUSD (1h · EMA 9/15) | Entry ~50,982.07 | SL 48,132.47 | Target 59,530.88 (3R, whole position) | Signal bar closed 31 Dec 06:30 IST"
 31 Dec 06:30 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 48,391.14 closed at 49,167.16. | Result: +3.0R (before costs)"
 31 Dec 07:00 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 48,278.30 closed at 48,476.03. | Result: +3.0R (before costs)"
+31 Dec 09:35 IST,NIFTY,5m,921-SETUP,"[9/21 SWING] SETUP NIFTY (5m): 9 EMA crossed above 21 EMA. | Swing high 25,151.55 — candle iske upar close de to BUY. Abhi entry nahi."
