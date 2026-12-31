@@ -75,21 +75,27 @@
    }
   },
   "5EMA|XAUUSD|15m": {
-   "count": 0,
+   "count": 1,
    "day": 20818,
-   "last_bar": 1798696800,
-   "last_setup": 1798635600,
-   "trade": null
+   "last_bar": 1798700400,
+   "last_setup": 1798695000,
+   "trade": {
+    "bar": 1798700400,
+    "entry": 3577.89990234375,
+    "side": 1,
+    "sl": 3569.0,
+    "tp": 3604.599609375
+   }
   },
   "5EMA|XAUUSD|5m": {
    "count": 0,
    "day": 20818,
-   "last_bar": 1798696800,
+   "last_bar": 1798700400,
    "last_setup": 1798643100,
    "trade": null
   },
   "921|NIFTY|5m": {
-   "last_bar": 1798701000,
+   "last_bar": 1798701300,
    "setup": null,
    "trade": null
   },
