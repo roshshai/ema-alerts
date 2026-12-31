@@ -259,3 +259,4 @@ time_ist,asset,timeframe,event,details
 31 Dec 15:10 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] SL HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,205.40 closed at 25,232.75. | Result: -1.0R (before costs)"
 31 Dec 15:25 IST,NIFTY,5m,921-TARGET,"[9/21 SWING] TARGET 1:2 HIT NIFTY (5m) | BUY entry 25,147.60 -> 25,262.38 (+2R before costs)"
 31 Dec 15:25 IST,NIFTY,5m,921-EXIT,"[9/21 SWING] EXIT NIFTY (5m) — 15:20 SQUARE-OFF | BUY entry 25,147.60 closed at 25,260.25. | Plans: 1:1 +1R · 1:2 +2R · 1:3 2.0R (before costs)"
+31 Dec 14:40 IST,XAUUSD,5m,5EMA-EXIT,"[5EMA] SL HIT XAUUSD (5m · 5 EMA setup) | SELL entry 3,576.50 closed at 3,579.10. | Result: -1.0R (before costs) |  | Spot XAUUSD equivalent (futures +14.46 vs spot): | Entry 3,562.04 | Exit 3,564.64"
