@@ -63,11 +63,17 @@
    "trade": null
   },
   "5EMA|XAUUSD|15m": {
-   "count": 2,
+   "count": 3,
    "day": 20818,
-   "last_bar": 1798714800,
-   "last_setup": 1798706700,
-   "trade": null
+   "last_bar": 1798718400,
+   "last_setup": 1798713000,
+   "trade": {
+    "bar": 1798718400,
+    "entry": 3565.0,
+    "side": 1,
+    "sl": 3560.199951171875,
+    "tp": 3579.400146484375
+   }
   },
   "5EMA|XAUUSD|5m": {
    "count": 4,
