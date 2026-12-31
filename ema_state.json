@@ -30,26 +30,21 @@
   ]
  },
  "guard": {
-  "day": 20818
+  "day": 20818,
+  "r": -1.0
  },
  "keys": {
   "5EMA|BTCUSD|15m": {
    "count": 3,
    "day": 20818,
-   "last_bar": 1798677000,
+   "last_bar": 1798677900,
    "last_setup": 1798653600,
-   "trade": {
-    "bar": 1798677000,
-    "entry": 48391.140625,
-    "side": 1,
-    "sl": 48132.46875,
-    "tp": 49167.15625
-   }
+   "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20818,
-   "last_bar": 1798678200,
+   "last_bar": 1798678500,
    "last_setup": 1798668900,
    "trade": null
   },
@@ -108,14 +103,11 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798671600,
+   "last_bar": 1798675200,
    "trade": {
-    "R": 1044.70703125,
-    "entry": 49229.94140625,
-    "filled": true,
-    "side": -1,
-    "sl": 50274.6484375,
-    "tp": 46095.8203125
+    "filled": false,
+    "side": 1,
+    "sl": 48132.46875
    }
   },
   "NIFTY|15m": {
@@ -155,7 +147,7 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798671600,
+   "last_bar": 1798675200,
    "last_bull": 1798660800,
    "zones": [
     {
@@ -173,7 +165,7 @@
    ]
   },
   "SHAAKUNI|XAUUSD|1h": {
-   "last_bar": 1798671600,
+   "last_bar": 1798675200,
    "zones": []
   },
   "XAGUSD|15m": {
@@ -188,7 +180,7 @@
    }
   },
   "XAGUSD|1h": {
-   "last_bar": 1798671600,
+   "last_bar": 1798675200,
    "trade": null
   },
   "XAUUSD|15m": {
@@ -203,7 +195,7 @@
    }
   },
   "XAUUSD|1h": {
-   "last_bar": 1798671600,
+   "last_bar": 1798675200,
    "trade": {
     "R": 35.099853515625,
     "entry": 3602.60009765625,
@@ -215,5 +207,5 @@
   }
  },
  "last_heartbeat": "2026-12-30",
- "sent_since_heartbeat": 32
+ "sent_since_heartbeat": 35
 }

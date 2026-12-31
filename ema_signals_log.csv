@@ -231,3 +231,6 @@ time_ist,asset,timeframe,event,details
 31 Dec 04:00 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 48,278.30 closed at 48,476.03. | Result: +3.0R (before costs)"
 31 Dec 04:30 IST,BTCUSD,1h,PULLBACK,"[PULLBACK 5R] BUY BTCUSD (1h · pullback setup) | Entry ~49,595.04 | SL 48,171.21 | Target 56,714.18 (5R) | Trend me 21 EMA pullback ke baad 9 EMA reclaim. Win rate ~22% hai, lagatar losses aayenge — chhota risk rakho. | Next alert only on TP or SL hit. Paper-trade only. Not financial advice."
 31 Dec 04:50 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 49,634.66 closed at 49,822.98. | Result: -1.0R (before costs)"
+31 Dec 06:30 IST,BTCUSD,1h,EXIT,"EXIT BTCUSD (1h · EMA 9/15) SHORT | Closed at 50,274.65 by stop loss. | Trade result: -1.00R (before costs)"
+31 Dec 06:30 IST,BTCUSD,1h,SIGNAL,"BUY BTCUSD (1h · EMA 9/15) | Entry ~50,982.07 | SL 48,132.47 | Target 59,530.88 (3R, whole position) | Signal bar closed 31 Dec 06:30 IST"
+31 Dec 06:30 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (15m · 5 EMA setup) | BUY entry 48,391.14 closed at 49,167.16. | Result: +3.0R (before costs)"
