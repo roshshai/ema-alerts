@@ -102,7 +102,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798668000,
+   "last_bar": 1798671600,
    "trade": {
     "R": 1044.70703125,
     "entry": 49229.94140625,
@@ -149,7 +149,7 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798668000,
+   "last_bar": 1798671600,
    "last_bull": 1798660800,
    "zones": [
     {
@@ -167,7 +167,7 @@
    ]
   },
   "SHAAKUNI|XAUUSD|1h": {
-   "last_bar": 1798664400,
+   "last_bar": 1798671600,
    "zones": []
   },
   "XAGUSD|15m": {
@@ -182,7 +182,7 @@
    }
   },
   "XAGUSD|1h": {
-   "last_bar": 1798664400,
+   "last_bar": 1798671600,
    "trade": null
   },
   "XAUUSD|15m": {
@@ -197,7 +197,7 @@
    }
   },
   "XAUUSD|1h": {
-   "last_bar": 1798664400,
+   "last_bar": 1798671600,
    "trade": {
     "R": 35.099853515625,
     "entry": 3602.60009765625,
