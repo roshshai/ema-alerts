@@ -30,20 +30,21 @@
   ]
  },
  "guard": {
-  "day": 20819
+  "day": 20819,
+  "r": -0.07213507213507213
  },
  "keys": {
   "5EMA|BTCUSD|15m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798794900,
+   "last_bar": 1798795800,
    "last_setup": 1798761600,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798796100,
+   "last_bar": 1798796400,
    "last_setup": 1798757100,
    "trade": null
   },
@@ -63,7 +64,7 @@
   "5EMA|NIFTY|5m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798796100,
+   "last_bar": 1798796400,
    "last_setup": 1798786200,
    "trade": null
   },
@@ -82,7 +83,7 @@
    "trade": null
   },
   "921|NIFTY|5m": {
-   "last_bar": 1798796100,
+   "last_bar": 1798796400,
    "setup": null,
    "trade": null
   },
@@ -123,7 +124,7 @@
    "trade": null
   },
   "NIFTY|1h": {
-   "last_bar": 1798789500,
+   "last_bar": 1798793100,
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
@@ -151,15 +152,8 @@
    "trade": null
   },
   "SENSEX|1h": {
-   "last_bar": 1798789500,
-   "trade": {
-    "R": 744.046875,
-    "entry": 82290.46875,
-    "filled": true,
-    "side": 1,
-    "sl": 81546.421875,
-    "tp": 84522.609375
-   }
+   "last_bar": 1798793100,
+   "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
    "last_bar": 1798790400,
@@ -222,5 +216,5 @@
   }
  },
  "last_heartbeat": "2027-01-01",
- "sent_since_heartbeat": 9
+ "sent_since_heartbeat": 10
 }
