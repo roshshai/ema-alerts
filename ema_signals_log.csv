@@ -282,3 +282,4 @@ time_ist,asset,timeframe,event,details
 01 Jan 15:00 IST,NIFTY,5m,921-EXIT,"[9/21 SWING] EXIT NIFTY (5m) — SL HIT | SELL entry 25,233.10 closed at 25,300.26. | Plans: 1:1 -1.0R · 1:2 -1.0R · 1:3 -1.0R (before costs)"
 01 Jan 15:00 IST,NIFTY,5m,921-SETUP,"[9/21 SWING] SETUP NIFTY (5m): 9 EMA crossed above 21 EMA. | Swing high 25,298.70 — candle iske upar close de to BUY. Abhi entry nahi."
 01 Jan 15:15 IST,SENSEX,1h,EXIT,"EXIT SENSEX (1h · EMA 9/15) LONG | Closed at 82,236.80 by 15:15 square-off. | Trade result: -0.07R (before costs)"
+02 Jan 00:05 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (5m · 5 EMA setup) | SELL entry 49,207.82 closed at 49,047.17. | Result: +3.0R (before costs)"
