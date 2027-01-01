@@ -287,3 +287,4 @@ time_ist,asset,timeframe,event,details
 02 Jan 03:30 IST,BTCUSD,1h,EXIT,"EXIT BTCUSD (1h · EMA 9/15) LONG | Closed at 48,132.47 by stop loss. | Trade result: -1.00R (before costs)"
 02 Jan 03:30 IST,BTCUSD,1h,PULLBACK-EXIT,"[PULLBACK 5R] SL HIT BTCUSD (1h · pullback setup) | BUY entry 49,595.04 closed at 48,171.21. | Result: -1.0R (before costs)"
 02 Jan 03:30 IST,BTCUSD,1h,SHAAKUNI,"[SHAAKUNI OB] BUY BTCUSD (1h · order block) | Entry ~48,051.96 | SL 47,649.36 | Target 48,857.16 (2R) | Fresh order block touch hua. Win rate ~40% hai, chhota risk rakho. | Next alert only on TP or SL hit. Paper-trade only. Not financial advice."
+02 Jan 04:05 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] TP HIT BTCUSD (5m · 5 EMA setup) | SELL entry 47,857.28 closed at 47,711.16. | Result: +3.0R (before costs)"
