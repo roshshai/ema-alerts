@@ -37,14 +37,14 @@
   "5EMA|BTCUSD|15m": {
    "count": 2,
    "day": 20820,
-   "last_bar": 1798842600,
+   "last_bar": 1798843500,
    "last_setup": 1798840800,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 2,
    "day": 20820,
-   "last_bar": 1798843800,
+   "last_bar": 1798844100,
    "last_setup": 1798842000,
    "trade": null
   },
@@ -109,7 +109,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798837200,
+   "last_bar": 1798840800,
    "trade": null
   },
   "NIFTY|15m": {
@@ -121,7 +121,7 @@
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
-   "last_bar": 1798837200,
+   "last_bar": 1798840800,
    "trade": null
   },
   "PULLBACK|XAUUSD|1h": {
@@ -143,16 +143,10 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798837200,
+   "last_bar": 1798840800,
    "last_bear": 1798808400,
    "last_bull": 1798660800,
-   "trade": {
-    "bar": 1798837200,
-    "entry": 48051.9609375,
-    "side": 1,
-    "sl": 47649.359375,
-    "tp": 48857.1640625
-   },
+   "trade": null,
    "zones": [
     {
      "bot": 48211.21875,
@@ -211,5 +205,5 @@
   }
  },
  "last_heartbeat": "2027-01-01",
- "sent_since_heartbeat": 17
+ "sent_since_heartbeat": 18
 }
