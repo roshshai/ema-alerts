@@ -37,14 +37,14 @@
   "5EMA|BTCUSD|15m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798806600,
+   "last_bar": 1798807500,
    "last_setup": 1798761600,
    "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798807800,
+   "last_bar": 1798808100,
    "last_setup": 1798757100,
    "trade": null
   },
@@ -109,7 +109,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798801200,
+   "last_bar": 1798804800,
    "trade": {
     "R": 2855.890625,
     "entry": 50988.359375,
@@ -156,7 +156,7 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798801200,
+   "last_bar": 1798804800,
    "last_bull": 1798660800,
    "zones": [
     {
