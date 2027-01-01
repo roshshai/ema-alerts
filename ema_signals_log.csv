@@ -275,3 +275,4 @@ time_ist,asset,timeframe,event,details
 01 Jan 09:40 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] TP HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,252.65 closed at 25,184.25. | Result: +3.0R (before costs)"
 01 Jan 10:50 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] SL HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,277.40 closed at 25,293.25. | Result: -1.0R (before costs)"
 01 Jan 11:15 IST,SENSEX,1h,SIGNAL,"BUY SENSEX (1h · EMA 9/15) | Entry ~82,271.03 | SL 81,546.42 | Target 84,444.86 (3R, whole position) | Signal bar closed 01 Jan 11:15 IST"
+01 Jan 12:25 IST,NIFTY,5m,5EMA-EXIT,"[5EMA] SL HIT NIFTY (5m · 5 EMA setup) | SELL entry 25,293.05 closed at 25,316.40. | Result: -1.0R (before costs)"
