@@ -36,20 +36,14 @@
   "5EMA|BTCUSD|15m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798762500,
+   "last_bar": 1798763400,
    "last_setup": 1798761600,
-   "trade": {
-    "bar": 1798762500,
-    "entry": 49372.30078125,
-    "side": 1,
-    "sl": 49302.96875,
-    "tp": 49580.296875
-   }
+   "trade": null
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20819,
-   "last_bar": 1798763700,
+   "last_bar": 1798764000,
    "last_setup": 1798757100,
    "trade": null
   },
@@ -215,5 +209,5 @@
   }
  },
  "last_heartbeat": "2026-12-31",
- "sent_since_heartbeat": 36
+ "sent_since_heartbeat": 37
 }
