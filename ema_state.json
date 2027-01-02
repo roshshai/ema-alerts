@@ -109,7 +109,7 @@
    }
   },
   "BTCUSD|1h": {
-   "last_bar": 1798840800,
+   "last_bar": 1798844400,
    "trade": null
   },
   "NIFTY|15m": {
@@ -121,7 +121,7 @@
    "trade": null
   },
   "PULLBACK|BTCUSD|1h": {
-   "last_bar": 1798840800,
+   "last_bar": 1798844400,
    "trade": null
   },
   "PULLBACK|XAUUSD|1h": {
@@ -143,7 +143,7 @@
    "trade": null
   },
   "SHAAKUNI|BTCUSD|1h": {
-   "last_bar": 1798840800,
+   "last_bar": 1798844400,
    "last_bear": 1798808400,
    "last_bull": 1798660800,
    "trade": null,
