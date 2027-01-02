@@ -291,3 +291,4 @@ time_ist,asset,timeframe,event,details
 02 Jan 04:15 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (15m · 5 EMA setup) | BUY entry 47,807.23 closed at 47,654.77. | Result: -1.0R (before costs)"
 02 Jan 04:30 IST,BTCUSD,1h,SHAAKUNI-EXIT,"[SHAAKUNI OB] SL HIT BTCUSD (1h · order block) | BUY entry 48,051.96 closed at 47,649.36. | Result: -1.0R (before costs)"
 02 Jan 07:00 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 46,881.69 closed at 46,978.41. | Result: -1.0R (before costs)"
+02 Jan 07:35 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 47,117.84 closed at 47,200.04. | Result: -1.0R (before costs)"
