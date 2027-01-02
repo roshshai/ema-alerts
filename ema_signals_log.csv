@@ -293,3 +293,4 @@ time_ist,asset,timeframe,event,details
 02 Jan 07:00 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 46,881.69 closed at 46,978.41. | Result: -1.0R (before costs)"
 02 Jan 07:35 IST,BTCUSD,5m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (5m · 5 EMA setup) | SELL entry 47,117.84 closed at 47,200.04. | Result: -1.0R (before costs)"
 02 Jan 19:45 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (15m · 5 EMA setup) | BUY entry 46,747.23 closed at 46,517.16. | Result: -1.0R (before costs)"
+02 Jan 20:45 IST,BTCUSD,15m,5EMA-EXIT,"[5EMA] SL HIT BTCUSD (15m · 5 EMA setup) | BUY entry 46,785.51 closed at 46,574.03. | Result: -1.0R (before costs)"
