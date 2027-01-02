@@ -35,16 +35,22 @@
  },
  "keys": {
   "5EMA|BTCUSD|15m": {
-   "count": 3,
+   "count": 4,
    "day": 20820,
-   "last_bar": 1798899300,
-   "last_setup": 1798849800,
-   "trade": null
+   "last_bar": 1798900200,
+   "last_setup": 1798899300,
+   "trade": {
+    "bar": 1798900200,
+    "entry": 46785.51171875,
+    "side": 1,
+    "sl": 46574.03125,
+    "tp": 47419.953125
+   }
   },
   "5EMA|BTCUSD|5m": {
    "count": 4,
    "day": 20820,
-   "last_bar": 1798900500,
+   "last_bar": 1798900800,
    "last_setup": 1798854000,
    "trade": null
   },
